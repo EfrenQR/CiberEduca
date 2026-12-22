@@ -66,7 +66,13 @@ import { withBase } from '../utils/paths';
         <div class="grid gap-1 py-3 sm:grid-cols-3">
           <dt class="font-semibold text-[var(--ce-text)]">Estado editorial y publicación</dt>
           <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
-            Estado de publicación: <strong>{PROJECT_METADATA.publicationStatus}</strong> · Revisión editorial de autores: <strong>{PROJECT_METADATA.authorReview ? 'completada' : 'pendiente'}</strong> · URL prevista: {PROJECT_METADATA.projectUrl}
+            Estado de publicación: <strong>{PROJECT_METADATA.publicationStatus}</strong> ({PROJECT_METADATA.publicationDate}) · Revisión editorial de autores: <strong>{PROJECT_METADATA.authorReview ? 'completada' : 'pendiente'}</strong> · URL oficial:{' '}
+            <a
+              href={PROJECT_METADATA.publicationUrl}
+              class="font-semibold text-[var(--ce-primary-text)] underline"
+            >
+              {PROJECT_METADATA.publicationUrl}
+            </a>
           </dd>
         </div>
         <div class="grid gap-1 py-3 sm:grid-cols-3">

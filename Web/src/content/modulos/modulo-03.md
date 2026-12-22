@@ -5,8 +5,8 @@ slug: phishing-ingenieria-social
 category: Fraudes digitales
 objective: Reconocer señales de manipulación y responder de forma segura a mensajes sospechosos.
 summary: Identifica intentos de engaño antes de que comprometan tu información.
-status: pendiente
-authorReview: false
+status: disponible
+authorReview: true
 aiAssisted: true
 references:
 - Cybersecurity and Infrastructure Security Agency. (2024). Guía del kit de herramientas del Mes de Concientización sobre la Ciberseguridad 2024. https://www.cisa.gov/sites/default/files/2024-10/Cybersecurity-Awareness-Month-2024-Toolkit-Guide_ES.pdf
@@ -21,8 +21,8 @@ projectAuthors:
 - Efrén Antonio Quijano Rodríguez
 - Sandy Corely Quijano Rodríguez
 projectUrl: https://efrenqr.github.io/CiberEduca/
-publicationUrl: null
-publicationStatus: pendiente
+publicationUrl: https://efrenqr.github.io/CiberEduca/modulos/phishing-ingenieria-social/
+publicationStatus: publicado
 licenseScope: "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; quedan excluidas las referencias, materiales de terceros y signos distintivos de CiberEduca."
 ---
 

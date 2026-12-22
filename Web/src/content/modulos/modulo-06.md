@@ -5,8 +5,8 @@ slug: seguridad-aula-virtual
 category: Entornos educativos
 objective: Configurar un aula virtual con acceso controlado, protección de información y alternativas de participación.
 summary: Aplica medidas de seguridad que favorezcan la confianza y la inclusión en entornos educativos.
-status: pendiente
-authorReview: false
+status: disponible
+authorReview: true
 aiAssisted: true
 references:
 - Instituto Nacional de Ciberseguridad. (2020). Recomendaciones de seguridad en el uso de aplicaciones de videollamada.
@@ -22,8 +22,8 @@ projectAuthors:
 - Efrén Antonio Quijano Rodríguez
 - Sandy Corely Quijano Rodríguez
 projectUrl: https://efrenqr.github.io/CiberEduca/
-publicationUrl: null
-publicationStatus: pendiente
+publicationUrl: https://efrenqr.github.io/CiberEduca/modulos/seguridad-aula-virtual/
+publicationStatus: publicado
 licenseScope: "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; quedan excluidas las referencias, materiales de terceros y signos distintivos de CiberEduca."
 ---
 

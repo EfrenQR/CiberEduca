@@ -5,8 +5,8 @@ slug: privacidad-proteccion-datos
 category: Derechos digitales
 objective: Identificar datos personales y decidir cómo tratarlos con una finalidad legítima y medidas de protección.
 summary: Reconoce por qué proteger los datos es una responsabilidad educativa y un derecho.
-status: pendiente
-authorReview: false
+status: disponible
+authorReview: true
 aiAssisted: true
 references:
 - Ley Federal de Protección de Datos Personales en Posesión de los Particulares. (2025, 20 de marzo). Diario Oficial
@@ -23,8 +23,8 @@ projectAuthors:
 - Efrén Antonio Quijano Rodríguez
 - Sandy Corely Quijano Rodríguez
 projectUrl: https://efrenqr.github.io/CiberEduca/
-publicationUrl: null
-publicationStatus: pendiente
+publicationUrl: https://efrenqr.github.io/CiberEduca/modulos/privacidad-proteccion-datos/
+publicationStatus: publicado
 licenseScope: "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; quedan excluidas las referencias, materiales de terceros y signos distintivos de CiberEduca."
 ---
 

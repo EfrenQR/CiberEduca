@@ -10,7 +10,7 @@
 - **Institución:** Universidad James Gosling — Maestría en Inteligencia Artificial y Educación Digital
 - **Asignatura:** Derechos Digitales y Ética en la Educación
 - **Versión:** 1.0 (idioma: español · nivel: introductorio e intermedio)
-- **URL prevista de publicación:** https://efrenqr.github.io/CiberEduca/ *(pendiente de habilitación y publicación en GitHub Pages)*
+- **URL oficial de publicación:** https://efrenqr.github.io/CiberEduca/ *(publicado el 22 de diciembre de 2026)*
 
 ---
 

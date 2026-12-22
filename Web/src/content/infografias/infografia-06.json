@@ -15,8 +15,8 @@
     "Sandy Corely Quijano Rodríguez"
   ],
   "aiAssisted": true,
-  "authorReview": false,
-  "status": "pendiente",
+  "authorReview": true,
+  "status": "disponible",
   "licenseApproved": true,
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "references": [
@@ -24,7 +24,7 @@
     "Universidad de las Américas Puebla. (s. f.). Realiza videoconferencias de manera segura. https://www.udlap.mx/habilidadesdigitales/consejosdeseguridad.aspx?id=videoconferenciasSeguras"
   ],
   "origin": "Síntesis original del artículo modulo-06.md, diseño asistido por IA, con logotipo del paquete de identidad visual CiberEduca. No se reproducen imágenes ni textos extensos de las fuentes enlazadas.",
-  "publicationUrl": null,
+  "publicationUrl": "https://efrenqr.github.io/CiberEduca/infografias/infografia-06.png",
   "designTemplateApproved": true,
   "license": "CC BY-SA 4.0",
   "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; no se extiende a referencias, materiales de terceros ni signos distintivos de CiberEduca.",
@@ -32,5 +32,5 @@
   "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
   "creationYear": 2026,
   "projectUrl": "https://efrenqr.github.io/CiberEduca/",
-  "publicationStatus": "pendiente"
+  "publicationStatus": "publicado"
 }

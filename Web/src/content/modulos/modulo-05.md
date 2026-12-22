@@ -5,8 +5,8 @@ slug: ia-ciberseguridad
 category: Inteligencia artificial
 objective: Utilizar herramientas de IA de manera responsable, verificar sus resultados y proteger información sensible.
 summary: Conoce los riesgos de compartir información con IA y aprende a validar contenidos generados.
-status: pendiente
-authorReview: false
+status: disponible
+authorReview: true
 aiAssisted: true
 references:
 - Instituto Nacional de Ciberseguridad. (s. f.). La suplantación de identidad y el robo de cuentas. https://www.incibe.es/sites/default/files/2023-10/infografia_suplantacion_identidad_robo_cuentas.pdf
@@ -21,8 +21,8 @@ projectAuthors:
 - Efrén Antonio Quijano Rodríguez
 - Sandy Corely Quijano Rodríguez
 projectUrl: https://efrenqr.github.io/CiberEduca/
-publicationUrl: null
-publicationStatus: pendiente
+publicationUrl: https://efrenqr.github.io/CiberEduca/modulos/ia-ciberseguridad/
+publicationStatus: publicado
 licenseScope: "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; quedan excluidas las referencias, materiales de terceros y signos distintivos de CiberEduca."
 ---
 
