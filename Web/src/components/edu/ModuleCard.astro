@@ -1,0 +1,92 @@
+---
+import {
+  Shield,
+  KeyRound,
+  Fish,
+  Lock,
+  Bot,
+  MonitorCheck,
+  Clock,
+  CheckCircle2,
+} from 'lucide-astro';
+import type { ModuleSummary } from '../../data/site';
+
+interface Props {
+  module: ModuleSummary;
+}
+
+const { module } = Astro.props;
+
+const iconMap = {
+  shield: Shield,
+  'key-round': KeyRound,
+  fish: Fish,
+  lock: Lock,
+  bot: Bot,
+  'monitor-check': MonitorCheck,
+} as const;
+
+const IconComponent = iconMap[module.icon];
+const isAvailable = module.status === 'disponible';
+---
+
+<article class="group flex h-full flex-col justify-between rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm transition-all hover:border-[var(--ce-primary)] hover:shadow-md">
+  <div>
+    <!-- Cabecera de tarjeta -->
+    <div class="mb-4 flex items-start justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[var(--ce-primary)] dark:bg-blue-950/60">
+          <IconComponent class="h-5 w-5" aria-hidden="true" />
+        </div>
+        <div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+            Módulo {module.number}
+          </span>
+          <span class="text-xs text-[var(--ce-text-muted)]">{module.category}</span>
+        </div>
+      </div>
+
+      {
+        isAvailable ? (
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-[var(--ce-success-text)] dark:bg-emerald-950/60">
+            <CheckCircle2 class="h-3.5 w-3.5" aria-hidden="true" />
+            Disponible
+          </span>
+        ) : (
+          <span class="inline-flex items-center gap-1 rounded-full border border-[var(--ce-border)] bg-[var(--ce-surface-muted)] px-2.5 py-1 text-xs font-medium text-[var(--ce-text-muted)]">
+            <Clock class="h-3.5 w-3.5" aria-hidden="true" />
+            En preparación
+          </span>
+        )
+      }
+    </div>
+
+    <!-- Título -->
+    <h3 class="mb-3 text-lg font-bold text-[var(--ce-text)]">
+      {module.title}
+    </h3>
+
+    <!-- Ejes temáticos -->
+    <ul class="space-y-1.5 text-sm text-[var(--ce-text-muted)]">
+      {
+        module.topics.map((topic) => (
+          <li class="flex items-start gap-2">
+            <span
+              class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--ce-cyan)]"
+              aria-hidden="true"
+            />
+            <span>{topic}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- Pie de tarjeta -->
+  <div class="mt-6 flex items-center justify-between border-t border-[var(--ce-border)] pt-4 text-xs text-[var(--ce-text-muted)]">
+    <span>Artículo · Infografía · Evaluación</span>
+    <span class="font-medium text-[var(--ce-primary)]">
+      {isAvailable ? 'Explorar módulo →' : 'Fase 3–4'}
+    </span>
+  </div>
+</article>

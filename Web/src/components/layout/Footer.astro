@@ -1,0 +1,106 @@
+---
+import { ExternalLink } from 'lucide-astro';
+import { FOOTER_NAV, SITE_INFO } from '../../data/site';
+import { withBase } from '../../utils/paths';
+---
+
+<footer class="mt-16 border-t border-slate-800 bg-[#0F172A] text-slate-200">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-3">
+      <!-- Marca y propósito -->
+      <div class="space-y-4">
+        <a
+          href={withBase('/')}
+          class="inline-block rounded-md"
+          aria-label={`${SITE_INFO.name} — ${SITE_INFO.slogan}`}
+        >
+          <img
+            src={withBase('/brand/logos/logo-fondo-oscuro.png')}
+            alt={`${SITE_INFO.name} — ${SITE_INFO.slogan}`}
+            class="h-12 w-auto object-contain"
+            width="200"
+            height="48"
+          />
+        </a>
+        <p class="text-sm leading-relaxed text-slate-300">
+          {SITE_INFO.description}
+        </p>
+      </div>
+
+      <!-- Contexto académico -->
+      <div class="space-y-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-[#22D3EE]">
+          Contexto académico
+        </h2>
+        <ul class="space-y-1.5 text-sm text-slate-300">
+          <li>
+            <strong class="font-medium text-white">Autores:</strong>{' '}
+            {SITE_INFO.authors.join(' y ')}
+          </li>
+          <li>
+            <strong class="font-medium text-white">Institución:</strong>{' '}
+            {SITE_INFO.institution}
+          </li>
+          <li>
+            <strong class="font-medium text-white">Programa:</strong>{' '}
+            {SITE_INFO.program}
+          </li>
+          <li>
+            <strong class="font-medium text-white">Asignatura:</strong>{' '}
+            {SITE_INFO.subject}
+          </li>
+        </ul>
+      </div>
+
+      <!-- Transparencia y licencia -->
+      <div class="space-y-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-[#22D3EE]">
+          Documentación y licencia
+        </h2>
+        <ul class="space-y-2 text-sm">
+          {
+            FOOTER_NAV.map((item) => (
+              <li>
+                <a
+                  href={withBase(item.href)}
+                  class="text-slate-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="pt-2">
+          <a
+            href={SITE_INFO.license.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:border-[#22D3EE] hover:text-white"
+          >
+            <span>Licencia {SITE_INFO.license.name}</span>
+            <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-2 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        {SITE_INFO.name} · Versión {SITE_INFO.version} · Prototipo visual Fase 2 (sin recopilación de datos personales ni rastreadores).
+      </p>
+      <p>
+        Materiales originales bajo licencia{' '}
+        <a
+          href={SITE_INFO.license.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-slate-200 underline underline-offset-2 hover:text-white"
+        >
+          {SITE_INFO.license.fullName}
+        </a>
+        .
+      </p>
+    </div>
+  </div>
+</footer>

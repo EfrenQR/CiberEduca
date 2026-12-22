@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { SITE_INFO } from '../data/site';
+import { withBase } from '../utils/paths';
+import SkipLink from '../components/ui/SkipLink.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${SITE_INFO.name} — ${SITE_INFO.slogan}`,
+  description = SITE_INFO.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE_INFO.language} class="text-scale-normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_INFO.authors.join(', ')} />
+    <title>{title}</title>
+
+    <!-- Favicons oficiales de CiberEduca -->
+    <link rel="icon" href={withBase('/brand/favicon/favicon.ico')} sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('/brand/favicon/favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase('/brand/favicon/favicon-16.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/brand/favicon/favicon-180.png')} />
+
+    <!-- Inicialización temprana de tema y escala de texto sin parpadeo -->
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem('cibereduca-theme');
+          if (
+            theme === 'dark' ||
+            (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          ) {
+            document.documentElement.classList.add('dark');
+          }
+          var scale = localStorage.getItem('cibereduca-text-size');
+          if (scale === 'lg' || scale === 'xl') {
+            document.documentElement.classList.remove('text-scale-normal');
+            document.documentElement.classList.add('text-scale-' + scale);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <SkipLink />
+    <Header />
+    <main id="contenido-principal" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,77 @@
+---
+---
+
+<div
+  class="inline-flex items-center rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] p-0.5"
+  role="group"
+  aria-label="Tamaño del texto"
+>
+  <button
+    type="button"
+    data-text-scale="normal"
+    aria-pressed="true"
+    title="Tamaño de texto normal"
+    class="rounded-md px-2 py-1 text-xs font-semibold text-[var(--ce-text-muted)] transition-colors hover:text-[var(--ce-text)] aria-pressed:bg-[var(--ce-primary)] aria-pressed:text-white cursor-pointer"
+  >
+    A
+  </button>
+  <button
+    type="button"
+    data-text-scale="lg"
+    aria-pressed="false"
+    title="Tamaño de texto grande"
+    class="rounded-md px-2 py-1 text-sm font-semibold text-[var(--ce-text-muted)] transition-colors hover:text-[var(--ce-text)] aria-pressed:bg-[var(--ce-primary)] aria-pressed:text-white cursor-pointer"
+  >
+    A+
+  </button>
+  <button
+    type="button"
+    data-text-scale="xl"
+    aria-pressed="false"
+    title="Tamaño de texto muy grande"
+    class="rounded-md px-2 py-1 text-base font-semibold leading-none text-[var(--ce-text-muted)] transition-colors hover:text-[var(--ce-text)] aria-pressed:bg-[var(--ce-primary)] aria-pressed:text-white cursor-pointer"
+  >
+    A++
+  </button>
+</div>
+
+<script>
+  const SCALE_CLASSES = ['text-scale-normal', 'text-scale-lg', 'text-scale-xl'] as const;
+
+  function applyTextScale(scale: string) {
+    const valid = scale === 'lg' || scale === 'xl' ? scale : 'normal';
+    document.documentElement.classList.remove(...SCALE_CLASSES);
+    document.documentElement.classList.add(`text-scale-${valid}`);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-text-scale]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.textScale === valid));
+    });
+  }
+
+  function initTextSizeControl() {
+    let saved = 'normal';
+    try {
+      saved = localStorage.getItem('cibereduca-text-size') || 'normal';
+    } catch {
+      saved = 'normal';
+    }
+    applyTextScale(saved);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-text-scale]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const scale = btn.dataset.textScale || 'normal';
+        try {
+          localStorage.setItem('cibereduca-text-size', scale);
+        } catch {
+          // Ignorar si el almacenamiento local está bloqueado
+        }
+        applyTextScale(scale);
+      });
+    });
+  }
+
+  initTextSizeControl();
+  document.addEventListener('astro:after-swap', initTextSizeControl);
+</script>

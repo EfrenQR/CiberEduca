@@ -1,0 +1,50 @@
+---
+import { Sun, Moon } from 'lucide-astro';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Cambiar entre modo claro y oscuro"
+  aria-pressed="false"
+  title="Alternar modo claro/oscuro"
+  class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] text-[var(--ce-text)] transition-colors hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary)] cursor-pointer"
+>
+  <Sun class="h-4 w-4 hidden dark:block" aria-hidden="true" />
+  <Moon class="h-4 w-4 block dark:hidden" aria-hidden="true" />
+</button>
+
+<script>
+  function initThemeToggle() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+    const syncButtons = () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.setAttribute(
+          'aria-label',
+          isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+        );
+      });
+    };
+
+    syncButtons();
+
+    buttons.forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('cibereduca-theme', isDark ? 'dark' : 'light');
+        } catch {
+          // Ignorar si el almacenamiento local está bloqueado
+        }
+        syncButtons();
+      });
+    });
+  }
+
+  initThemeToggle();
+  document.addEventListener('astro:after-swap', initThemeToggle);
+</script>

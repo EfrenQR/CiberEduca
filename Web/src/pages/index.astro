@@ -1,0 +1,247 @@
+---
+import {
+  BookOpen,
+  Image,
+  FileDown,
+  CheckSquare,
+  Eye,
+  Compass,
+  Sparkles,
+  ShieldCheck,
+  GraduationCap,
+  ArrowRight,
+  Scale,
+} from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ModuleCard from '../components/edu/ModuleCard.astro';
+import { MODULES_CATALOG, SITE_INFO } from '../data/site';
+import { withBase } from '../utils/paths';
+
+const formats = [
+  {
+    icon: BookOpen,
+    title: 'Artículos educativos',
+    detail: 'Seis lecturas estructuradas en Markdown con ejemplos contextualizados y recomendaciones prácticas.',
+  },
+  {
+    icon: Image,
+    title: 'Infografías accesibles',
+    detail: 'Seis infografías visuales acompañadas de texto alternativo y descripción textual completa.',
+  },
+  {
+    icon: FileDown,
+    title: 'Guía práctica descargable',
+    detail: 'Material integral para docentes y estudiantes en PDF y formato editable.',
+  },
+  {
+    icon: CheckSquare,
+    title: 'Evaluaciones interactivas',
+    detail: 'Seis cuestionarios locales con retroalimentación formativa y temas de reforzamiento.',
+  },
+];
+
+const duaPrinciples = [
+  {
+    icon: Eye,
+    title: 'Múltiples formas de representación',
+    description:
+      'Artículos legibles, infografías con alternativa textual, ejemplos prácticos, recursos descargables y contraste cuidado.',
+  },
+  {
+    icon: Compass,
+    title: 'Múltiples formas de acción y expresión',
+    description:
+      'Evaluaciones interactivas, casos prácticos, listas de verificación y actividades sin depender de software propietario.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Múltiples formas de implicación',
+    description:
+      'Objetivos explícitos por módulo, aprendizaje autónomo a ritmo propio y retroalimentación formativa inmediata.',
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero institucional -->
+  <section class="border-b border-[var(--ce-border)] bg-gradient-to-b from-[var(--ce-surface)] to-[var(--ce-bg)]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-20">
+      <div class="space-y-6 lg:col-span-7">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-[#1D4ED8] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300">
+          <ShieldCheck class="h-4 w-4" aria-hidden="true" />
+          <span>Recurso Educativo Abierto (REA) · {SITE_INFO.license.name}</span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="text-4xl font-bold tracking-tight text-[var(--ce-text)] sm:text-5xl">
+            Ciber<span class="text-[var(--ce-primary)]">Educa</span>
+          </h1>
+          <p class="font-[family-name:var(--font-heading)] text-xl font-semibold text-[var(--ce-primary)] sm:text-2xl">
+            {SITE_INFO.slogan}
+          </p>
+        </div>
+
+        <p class="max-w-2xl text-base leading-relaxed text-[var(--ce-text-muted)] sm:text-lg">
+          Blog educativo abierto sobre ciberseguridad para <strong class="font-semibold text-[var(--ce-text)]">docentes y estudiantes de educación superior</strong>. Promueve la prevención, la protección de datos personales, la ciudadanía digital y el uso responsable de la tecnología.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href={withBase('/#modulos')}
+            class="inline-flex items-center gap-2 rounded-xl bg-[var(--ce-primary)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--ce-primary-hover)]"
+          >
+            <span>Explorar los 6 módulos</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href={withBase('/#recursos')}
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface)] px-5 py-3 text-sm font-semibold text-[var(--ce-text)] transition-colors hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary)]"
+          >
+            <span>Formatos educativos</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tarjeta resumen de los 4 formatos -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm">
+          <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+            Propuesta multiformato (4 formatos)
+          </h2>
+          <div class="space-y-4">
+            {
+              formats.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div class="flex items-start gap-3.5">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ce-surface-muted)] text-[var(--ce-primary)]">
+                      <Icon class="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-[var(--ce-text)]">{item.title}</h3>
+                      <p class="text-xs leading-relaxed text-[var(--ce-text-muted)]">{item.detail}</p>
+                    </div>
+                  </div>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principios DUA y propósito -->
+  <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="mb-8 max-w-2xl space-y-2">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+        Diseño Universal para el Aprendizaje (DUA)
+      </span>
+      <h2 class="text-2xl font-bold text-[var(--ce-text)] sm:text-3xl">
+        Accesibilidad y aprendizaje autónomo como base
+      </h2>
+      <p class="text-sm text-[var(--ce-text-muted)] sm:text-base">
+        La interfaz está diseñada para ofrecer claridad, control de lectura (modo claro/oscuro y tamaño de texto) y navegación por teclado.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        duaPrinciples.map((p) => {
+          const Icon = p.icon;
+          return (
+            <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6">
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[var(--ce-primary)] dark:bg-blue-950/60">
+                <Icon class="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 class="mb-2 text-base font-bold text-[var(--ce-text)]">{p.title}</h3>
+              <p class="text-sm leading-relaxed text-[var(--ce-text-muted)]">{p.description}</p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Catálogo de los 6 módulos educativos -->
+  <section id="modulos" class="border-t border-[var(--ce-border)] bg-[var(--ce-surface-muted)]/60 py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+            Ruta formativa
+          </span>
+          <h2 class="text-2xl font-bold text-[var(--ce-text)] sm:text-3xl">
+            Módulos educativos
+          </h2>
+          <p class="text-sm text-[var(--ce-text-muted)] sm:text-base">
+            Seis módulos progresivos de nivel introductorio e intermedio. Los contenidos definitivos serán integrados en las Fases 3 y 4 conforme sean entregados por los autores.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {MODULES_CATALOG.map((mod) => <ModuleCard module={mod} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recursos y Evaluaciones (Vista previa Fase 2) -->
+  <section id="recursos" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-7">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+          Centro de recursos
+        </span>
+        <h2 class="mt-2 text-xl font-bold text-[var(--ce-text)]">
+          Infografías accesibles y guía práctica
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--ce-text-muted)]">
+          En las siguientes fases se habilitará la consulta y descarga de las seis infografías con su descripción textual completa y la guía práctica en PDF y formato editable.
+        </p>
+      </div>
+
+      <div id="evaluaciones" class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-7">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+          Evaluación formativa local
+        </span>
+        <h2 class="mt-2 text-xl font-bold text-[var(--ce-text)]">
+          Actividades y evaluaciones interactivas
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--ce-text-muted)]">
+          Cada módulo contará con una evaluación ejecutada localmente en el navegador, con retroalimentación explicativa y sin recopilar nombres, correos ni resultados identificables.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acerca de y marco jurídico/privacidad -->
+  <section id="acerca" class="border-t border-[var(--ce-border)] bg-[var(--ce-surface)] py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+            <GraduationCap class="h-4 w-4" aria-hidden="true" />
+            <span>Acerca del proyecto</span>
+          </div>
+          <h2 class="text-2xl font-bold text-[var(--ce-text)]">
+            Contexto académico y autoría
+          </h2>
+          <p class="text-sm leading-relaxed text-[var(--ce-text-muted)]">
+            CiberEduca es desarrollado por <strong class="text-[var(--ce-text)]">{SITE_INFO.authors.join(' y ')}</strong> en la <strong class="text-[var(--ce-text)]">{SITE_INFO.institution}</strong>, dentro del programa de <strong class="text-[var(--ce-text)]">{SITE_INFO.program}</strong>, para la asignatura <strong class="text-[var(--ce-text)]">{SITE_INFO.subject}</strong>.
+          </p>
+        </div>
+
+        <div id="licencia" class="space-y-3 rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-bg)] p-6">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+            <Scale class="h-4 w-4" aria-hidden="true" />
+            <span>Licenciamiento, privacidad y transparencia</span>
+          </div>
+          <p id="privacidad" class="text-sm leading-relaxed text-[var(--ce-text-muted)]">
+            Los materiales educativos originales autorizados se publicarán bajo licencia <strong class="text-[var(--ce-text)]">{SITE_INFO.license.name}</strong>. El sitio no utiliza bases de datos, cuentas de usuario ni rastreadores propios; en la Fase 3 se habilitarán las páginas completas de licenciamiento, metadatos (<span id="metadatos">HTML y JSON</span>), referencias (<span id="referencias">APA 7.ª ed.</span>) y política de privacidad (distinguiendo el funcionamiento local del sitio respecto al proveedor de alojamiento).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

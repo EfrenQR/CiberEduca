@@ -1,0 +1,136 @@
+---
+import { Menu, X } from 'lucide-astro';
+import { MAIN_NAV, SITE_INFO } from '../../data/site';
+import { withBase } from '../../utils/paths';
+import ThemeToggle from './ThemeToggle.astro';
+import TextSizeControl from './TextSizeControl.astro';
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--ce-border)] bg-[var(--ce-surface)]/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <!-- Identidad visual (respetando proporciones y versiones claro/oscuro) -->
+    <a
+      href={withBase('/')}
+      class="flex shrink-0 items-center gap-2.5 rounded-md py-1"
+      aria-label={`${SITE_INFO.name} — ${SITE_INFO.slogan}`}
+    >
+      <!-- Escritorio / tablet: logo principal en claro, logo fondo oscuro en modo oscuro -->
+      <img
+        src={withBase('/brand/logos/logo-principal.png')}
+        alt={`${SITE_INFO.name} — ${SITE_INFO.slogan}`}
+        class="hidden h-11 w-auto object-contain sm:block dark:hidden"
+        width="180"
+        height="44"
+      />
+      <img
+        src={withBase('/brand/logos/logo-fondo-oscuro.png')}
+        alt={`${SITE_INFO.name} — ${SITE_INFO.slogan}`}
+        class="hidden h-11 w-auto rounded-md object-contain sm:dark:block"
+        width="180"
+        height="44"
+      />
+
+      <!-- Móvil: isotipo + texto accesible para evitar reducir el eslogan hasta hacerlo ilegible -->
+      <img
+        src={withBase('/brand/logos/isotipo.png')}
+        alt=""
+        class="h-9 w-9 object-contain sm:hidden"
+        width="36"
+        height="36"
+      />
+      <span class="font-[family-name:var(--font-heading)] text-lg font-bold tracking-tight text-[var(--ce-text)] sm:hidden">
+        Ciber<span class="text-[var(--ce-primary)]">Educa</span>
+      </span>
+    </a>
+
+    <!-- Navegación escritorio -->
+    <nav aria-label="Navegación principal" class="hidden md:flex md:items-center md:gap-1">
+      {
+        MAIN_NAV.map((item) => (
+          <a
+            href={withBase(item.href)}
+            class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--ce-text-muted)] transition-colors hover:bg-[var(--ce-surface-muted)] hover:text-[var(--ce-primary)]"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Controles de accesibilidad y botón menú móvil -->
+    <div class="flex items-center gap-2">
+      <div class="hidden sm:block">
+        <TextSizeControl />
+      </div>
+      <ThemeToggle />
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menú de navegación"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] text-[var(--ce-text)] hover:border-[var(--ce-primary)] md:hidden cursor-pointer"
+      >
+        <Menu id="menu-icon-open" class="h-5 w-5" aria-hidden="true" />
+        <X id="menu-icon-close" class="hidden h-5 w-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil desplegable -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-[var(--ce-border)] bg-[var(--ce-surface)] px-4 py-4 md:hidden"
+  >
+    <nav aria-label="Navegación móvil" class="flex flex-col gap-1">
+      {
+        MAIN_NAV.map((item) => (
+          <a
+            href={withBase(item.href)}
+            data-mobile-link
+            class="rounded-lg px-3 py-2.5 text-base font-medium text-[var(--ce-text)] transition-colors hover:bg-[var(--ce-surface-muted)] hover:text-[var(--ce-primary)]"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="mt-4 flex items-center justify-between border-t border-[var(--ce-border)] pt-4 sm:hidden">
+      <span class="text-xs font-medium text-[var(--ce-text-muted)]">Tamaño del texto</span>
+      <TextSizeControl />
+    </div>
+  </div>
+</header>
+
+<script>
+  function initMobileMenu() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    if (!btn || !menu || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
+    const setOpen = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+      menu.classList.toggle('hidden', !open);
+      iconOpen?.classList.toggle('hidden', open);
+      iconClose?.classList.toggle('hidden', !open);
+    };
+
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    menu.querySelectorAll('[data-mobile-link]').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  }
+
+  initMobileMenu();
+  document.addEventListener('astro:after-swap', initMobileMenu);
+</script>

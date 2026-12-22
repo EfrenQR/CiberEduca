@@ -1,0 +1,26 @@
+# Dependencias
+node_modules/
+Web/node_modules/
+
+# Compilación y caché de Astro
+dist/
+Web/dist/
+.astro/
+Web/.astro/
+
+# Credenciales y variables de entorno
+.env
+.env.*
+*.pem
+*.key
+
+# Archivos temporales y registros
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Carpeta de recursos de trabajo y documentación académica privada
+Recursos/
+PROMPT_MAESTRO.md
+PLAN_IMPLEMENTACION.md
