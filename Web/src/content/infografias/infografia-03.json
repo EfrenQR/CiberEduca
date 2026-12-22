@@ -1,0 +1,36 @@
+{
+  "title": "Phishing e ingeniería social",
+  "moduleNumber": 3,
+  "slug": "phishing-ingenieria-social",
+  "filename": "infografia-03.png",
+  "width": 2400,
+  "height": 3200,
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.4",
+  "infographicAlt": "Phishing e ingeniería social: señales de alerta, secuencia detenerse, verificar y reportar, y medidas si ya se compartió información.",
+  "infographicDescription": "Un mensaje que parece auténtico puede ser un engaño.\n\nTres señales que merecen atención:\n- Urgencia: Te presionan para actuar rápido o te amenazan con suspender tu cuenta.\n- Petición inusual: Solicitan claves, códigos, dinero o datos personales.\n- Enlace dudoso: El remitente no coincide o aparece un enlace o archivo inesperado.\n\nAnte un mensaje sospechoso:\n- Detente: No abras enlaces ni archivos inesperados.\n- Verifica: Confirma por un canal oficial diferente.\n- Reporta: Informa al área de soporte institucional.\n\nEjemplo ficticio en el aula: Una supuesta beca solicita contraseña y datos bancarios. No llenes el formulario; consulta los canales oficiales y reporta el mensaje.\n\nSi ya compartiste información:\n1. Si revelaste una clave, cámbiala.\n2. Cierra sesiones desconocidas.\n3. Contacta al banco si diste datos financieros.\n4. Conserva evidencia sin exponer datos.\n\nQue un mensaje tenga un logotipo conocido no prueba su autenticidad.",
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "aiAssisted": true,
+  "authorReview": false,
+  "status": "pendiente",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "references": [
+    "Cybersecurity and Infrastructure Security Agency. (2024). Guía del kit de herramientas del Mes de Concientización sobre la Ciberseguridad 2024. https://www.cisa.gov/sites/default/files/2024-10/Cybersecurity-Awareness-Month-2024-Toolkit-Guide_ES.pdf",
+    "Instituto Nacional de Ciberseguridad. (s. f.). Phishing. https://www.incibe.es/aprendeciberseguridad/phishing"
+  ],
+  "origin": "Síntesis original del artículo modulo-03.md, diseño asistido por IA, con logotipo del paquete de identidad visual CiberEduca. No se reproducen imágenes ni textos extensos de las fuentes enlazadas.",
+  "publicationUrl": null,
+  "designTemplateApproved": true,
+  "license": "CC BY-SA 4.0",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; no se extiende a referencias, materiales de terceros ni signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "creationYear": 2026,
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationStatus": "pendiente"
+}

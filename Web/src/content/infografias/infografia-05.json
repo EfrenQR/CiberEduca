@@ -1,0 +1,36 @@
+{
+  "title": "Inteligencia artificial y ciberseguridad",
+  "moduleNumber": 5,
+  "slug": "ia-ciberseguridad",
+  "filename": "infografia-05.png",
+  "width": 2400,
+  "height": 3200,
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.4",
+  "infographicAlt": "Inteligencia artificial y ciberseguridad: exposición de datos, errores, suplantación y acciones antes, durante y después de usar IA.",
+  "infographicDescription": "La IA puede ayudarte sin sustituir tu criterio.\n\nTres riesgos que debes reconocer:\n- Exposición de datos: No ingreses credenciales, expedientes ni información reservada.\n- Errores: La IA puede generar datos incorrectos o referencias que no existen.\n- Suplantación: Un audio o video manipulado puede imitar a personas de confianza.\n\nUtiliza IA con responsabilidad:\n- Antes: Revisa qué datos vas a compartir.\n- Durante: Usa ejemplos ficticios y herramientas autorizadas.\n- Después: Contrasta las respuestas con fuentes fiables.\n\nEjemplo ficticio en el aula: Para diseñar una rúbrica, un docente utiliza ejemplos ficticios en IA y aplica después su criterio a los trabajos reales.\n\nCuatro hábitos de uso seguro:\n1. Revisa las condiciones del servicio.\n2. Confirma solicitudes por otra vía.\n3. Comprueba fuentes y resultados.\n4. Mantén la decisión bajo control humano.\n\nUna respuesta convincente no es necesariamente correcta.",
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "aiAssisted": true,
+  "authorReview": false,
+  "status": "pendiente",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "references": [
+    "Instituto Nacional de Ciberseguridad. (s. f.). La suplantación de identidad y el robo de cuentas. https://www.incibe.es/sites/default/files/2023-10/infografia_suplantacion_identidad_robo_cuentas.pdf",
+    "UNESCO. (2019). Recomendación sobre los Recursos Educativos Abiertos (REA). https://www.unesco.org/es/legal-affairs/recommendation-open-educational-resources-oer"
+  ],
+  "origin": "Síntesis original del artículo modulo-05.md, diseño asistido por IA, con logotipo del paquete de identidad visual CiberEduca. No se reproducen imágenes ni textos extensos de las fuentes enlazadas.",
+  "publicationUrl": null,
+  "designTemplateApproved": true,
+  "license": "CC BY-SA 4.0",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; no se extiende a referencias, materiales de terceros ni signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "creationYear": 2026,
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationStatus": "pendiente"
+}

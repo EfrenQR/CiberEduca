@@ -1,0 +1,113 @@
+---
+import { ExternalLink, Scale } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_INFO } from '../data/site';
+import { withBase } from '../utils/paths';
+
+const softwareLicenses = [
+  { name: 'Astro', purpose: 'Generador de sitios estáticos', license: 'MIT' },
+  { name: 'Tailwind CSS y @tailwindcss/vite', purpose: 'Estilos de interfaz', license: 'MIT' },
+  { name: 'TypeScript', purpose: 'Tipado estático', license: 'Apache-2.0' },
+  { name: 'Lucide Icons (lucide-astro)', purpose: 'Iconografía de interfaz', license: 'ISC' },
+  { name: '@fontsource/plus-jakarta-sans y @fontsource/inter', purpose: 'Tipografías autoalojadas', license: 'OFL-1.1' },
+];
+---
+
+<BaseLayout
+  title="Licenciamiento y atribución — CiberEduca"
+  description="Condiciones de uso, licencia Creative Commons CC BY-SA 4.0 y alcance jurídico de CiberEduca."
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <header class="space-y-2">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+        <Scale class="h-4 w-4" aria-hidden="true" />
+        <span>Licenciamiento abierto</span>
+      </div>
+      <h1 class="text-3xl font-bold text-[var(--ce-text)] sm:text-4xl">
+        Licenciamiento y atribución
+      </h1>
+    </header>
+
+    <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm sm:p-8 space-y-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--ce-border)] pb-6">
+        <div class="space-y-1">
+          <h2 class="text-xl font-bold text-[var(--ce-text)]">
+            {SITE_INFO.license.fullName} ({SITE_INFO.license.name})
+          </h2>
+          <p class="text-sm text-[var(--ce-text-muted)]">
+            © {SITE_INFO.creationYear} {SITE_INFO.authors.join(' y ')}
+          </p>
+        </div>
+
+        <a
+          href={SITE_INFO.license.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0"
+          aria-label="Consultar licencia Creative Commons Atribución-CompartirIgual 4.0 Internacional"
+        >
+          <img
+            src={withBase('/licencias/cc-by-sa.svg')}
+            alt="Distintivo oficial Creative Commons Atribución-CompartirIgual 4.0 Internacional"
+            width="88"
+            height="31"
+            class="h-10 w-auto"
+          />
+        </a>
+      </div>
+
+      <div class="space-y-4 text-sm leading-relaxed text-[var(--ce-text-muted)]">
+        <p>
+          <strong class="text-[var(--ce-text)]">Alcance de la licencia:</strong>{' '}
+          {SITE_INFO.license.scope}
+        </p>
+
+        <p>
+          <strong class="text-[var(--ce-text)]">Usos permitidos:</strong> Puedes compartir (copiar y redistribuir el material en cualquier medio o formato) y adaptar (remezclar, transformar y construir a partir del material) para cualquier propósito, incluso comercial, siempre que cumplas las condiciones de atribución y CompartirIgual.
+        </p>
+
+        <p>
+          <strong class="text-[var(--ce-text)]">Atribución sugerida:</strong>{' '}
+          {SITE_INFO.authors.join(' y ')} ({SITE_INFO.creationYear}). <em>{SITE_INFO.name}: {SITE_INFO.slogan}</em>. {SITE_INFO.license.name}.{' '}
+          <a href={SITE_INFO.license.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[var(--ce-primary-text)] underline">
+            <span>{SITE_INFO.license.url}</span>
+            <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Licencias de software y tipografías -->
+    <section aria-labelledby="heading-sw-licenses" class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm sm:p-8 space-y-4">
+      <h2 id="heading-sw-licenses" class="text-xl font-bold text-[var(--ce-text)]">
+        Software, iconos y tipografías (licencias independientes)
+      </h2>
+      <p class="text-sm text-[var(--ce-text-muted)]">
+        La licencia CC BY-SA 4.0 de los contenidos educativos no se aplica automáticamente al software, bibliotecas ni tipografías empleadas para construir el sitio:
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--ce-border)] text-xs uppercase text-[var(--ce-text-muted)]">
+              <th class="py-2 pr-4">Componente</th>
+              <th class="py-2 pr-4">Uso en el proyecto</th>
+              <th class="py-2">Licencia</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--ce-border)]">
+            {
+              softwareLicenses.map((item) => (
+                <tr>
+                  <td class="py-2.5 pr-4 font-semibold text-[var(--ce-text)]">{item.name}</td>
+                  <td class="py-2.5 pr-4 text-[var(--ce-text-muted)]">{item.purpose}</td>
+                  <td class="py-2.5 font-mono text-xs text-[var(--ce-text)]">{item.license}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</BaseLayout>

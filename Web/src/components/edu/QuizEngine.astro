@@ -1,0 +1,355 @@
+---
+import { CheckCircle2, RotateCcw, FileText, AlertCircle } from 'lucide-astro';
+import { withBase } from '../../utils/paths';
+
+interface Option {
+  id: string;
+  text: string;
+}
+
+interface Question {
+  id: string;
+  type: 'singleChoice';
+  prompt: string;
+  options: Option[];
+  correctOptionId: string;
+  feedback: string;
+}
+
+interface Interpretation {
+  min: number;
+  max: number;
+  label: string;
+}
+
+interface CaseStudy {
+  scenario: string;
+  task: string;
+  criteria: string[];
+  responseOptions: string[];
+  scoring: string;
+}
+
+interface Props {
+  moduleNumber: number;
+  title: string;
+  objective: string;
+  questions: Question[];
+  caseStudy: CaseStudy;
+  interpretation: Interpretation[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const {
+  moduleNumber,
+  title,
+  objective,
+  questions,
+  caseStudy,
+  interpretation,
+  headingLevel = 'h3',
+} = Astro.props;
+const QuizHeading = headingLevel;
+const CaseHeading = headingLevel === 'h2' ? 'h3' : 'h4';
+const paddedNum = String(moduleNumber).padStart(2, '0');
+const offlineMdUrl = withBase(`/evaluaciones/evaluacion-${paddedNum}.md`);
+const quizId = `quiz-mod-${moduleNumber}`;
+---
+
+<div
+  id={quizId}
+  data-quiz-root
+  data-questions={JSON.stringify(
+    questions.map((q) => ({
+      id: q.id,
+      correctOptionId: q.correctOptionId,
+      feedback: q.feedback,
+    }))
+  )}
+  data-interpretation={JSON.stringify(interpretation)}
+  class="space-y-8 rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm"
+>
+  <!-- Encabezado de evaluación -->
+  <div class="flex flex-col gap-3 border-b border-[var(--ce-border)] pb-4 sm:flex-row sm:items-start sm:justify-between">
+    <div class="space-y-1">
+      <QuizHeading class="text-lg font-bold text-[var(--ce-text)]">{title}</QuizHeading>
+      <p class="text-sm text-[var(--ce-text-muted)]">
+        <strong class="font-semibold text-[var(--ce-text)]">Objetivo:</strong> {objective}
+      </p>
+      <p class="text-xs text-[var(--ce-text-muted)]">
+        Evaluación formativa local (sin registro, sin límite de tiempo y sin persistencia de respuestas).
+      </p>
+    </div>
+
+    <a
+      href={offlineMdUrl}
+      download={`evaluacion-${paddedNum}.md`}
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface-muted)] px-3 py-2 text-xs font-medium text-[var(--ce-text)] transition-colors hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]"
+    >
+      <FileText class="h-4 w-4" aria-hidden="true" />
+      <span>Versión Markdown sin conexión (incluye clave al final)</span>
+    </a>
+  </div>
+
+  <!-- Cuestionario de 5 preguntas -->
+  <form data-quiz-form class="space-y-6" novalidate>
+    {
+      questions.map((q, idx) => (
+        <fieldset class="space-y-3 rounded-xl border border-[var(--ce-border)] bg-[var(--ce-bg)] p-4 sm:p-5">
+          <legend class="px-1 text-sm font-bold text-[var(--ce-text)] sm:text-base">
+            {idx + 1}. {q.prompt}
+          </legend>
+
+          <div class="space-y-2">
+            {q.options.map((opt) => {
+              const inputId = `${quizId}-${q.id}-${opt.id}`;
+              return (
+                <label
+                  for={inputId}
+                  class="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] p-3 text-sm text-[var(--ce-text)] transition-colors hover:border-[var(--ce-primary)] has-[:checked]:border-[var(--ce-primary)] has-[:checked]:bg-blue-50/60 dark:has-[:checked]:bg-blue-950/30"
+                >
+                  <input
+                    id={inputId}
+                    type="radio"
+                    name={q.id}
+                    value={opt.id}
+                    class="mt-1 h-4 w-4 shrink-0 accent-[var(--ce-primary)]"
+                  />
+                  <span>{opt.text}</span>
+                </label>
+              );
+            })}
+          </div>
+
+          <!-- Retroalimentación por pregunta (oculta hasta comprobar) -->
+          <div
+            data-feedback-for={q.id}
+            class="hidden rounded-lg border p-3 text-sm"
+            aria-live="polite"
+          />
+        </fieldset>
+      ))
+    }
+
+    <!-- Aviso de error si faltan preguntas por responder -->
+    <div
+      data-quiz-warning
+      role="status"
+      aria-live="polite"
+      class="hidden items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm font-medium text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
+    >
+      <AlertCircle class="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>Responde las cinco preguntas antes de comprobar tus resultados.</span>
+    </div>
+
+    <!-- Resultado global -->
+    <div
+      data-quiz-result
+      role="status"
+      aria-live="polite"
+      class="hidden rounded-xl border border-[var(--ce-primary)] bg-blue-50/70 p-5 dark:bg-blue-950/40"
+    />
+
+    <!-- Botones de acción -->
+    <div class="flex flex-wrap gap-3">
+      <button
+        type="submit"
+        class="inline-flex items-center gap-2 rounded-xl bg-[var(--ce-primary)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--ce-primary-hover)] cursor-pointer"
+      >
+        <CheckCircle2 class="h-4 w-4" aria-hidden="true" />
+        <span>Comprobar respuestas</span>
+      </button>
+
+      <button
+        type="button"
+        data-quiz-reset
+        class="inline-flex items-center gap-2 rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface-muted)] px-4 py-2.5 text-sm font-semibold text-[var(--ce-text)] transition-colors hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)] cursor-pointer"
+      >
+        <RotateCcw class="h-4 w-4" aria-hidden="true" />
+        <span>Reiniciar cuestionario</span>
+      </button>
+    </div>
+  </form>
+
+  <!-- Caso de aplicación abierto (separado, sin nota automática) -->
+  <section
+    aria-labelledby={`${quizId}-case-heading`}
+    class="space-y-4 rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface-muted)]/50 p-5"
+  >
+    <div class="space-y-1">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+        Caso de aplicación (sin calificación automática)
+      </span>
+      <CaseHeading id={`${quizId}-case-heading`} class="text-base font-bold text-[var(--ce-text)]">
+        Actividad abierta de transferencia
+      </CaseHeading>
+    </div>
+
+    <p class="text-sm text-[var(--ce-text)]">
+      <strong>Situación ficticia:</strong> {caseStudy.scenario}
+    </p>
+    <p class="text-sm text-[var(--ce-text)]">
+      <strong>Consigna:</strong> {caseStudy.task}
+    </p>
+    <p class="text-xs text-[var(--ce-text-muted)]">
+      <strong>Formas de expresión sugeridas:</strong> {caseStudy.responseOptions.join(' · ')}. {caseStudy.scoring}
+    </p>
+
+    <div class="space-y-2 pt-1">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-text-muted)]">
+        Tres criterios de autoevaluación cualitativa:
+      </p>
+      {
+        caseStudy.criteria.map((criterion, idx) => {
+          const checkId = `${quizId}-crit-${idx}`;
+          return (
+            <label
+              for={checkId}
+              class="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] p-3 text-sm text-[var(--ce-text)]"
+            >
+              <input
+                id={checkId}
+                type="checkbox"
+                class="mt-1 h-4 w-4 shrink-0 accent-[var(--ce-primary)]"
+              />
+              <span>{criterion}</span>
+            </label>
+          );
+        })
+      }
+    </div>
+  </section>
+</div>
+
+<script>
+  interface QuizQuestionMeta {
+    id: string;
+    correctOptionId: string;
+    feedback: string;
+  }
+
+  interface QuizInterpretation {
+    min: number;
+    max: number;
+    label: string;
+  }
+
+  function initQuizzes() {
+    document.querySelectorAll<HTMLElement>('[data-quiz-root]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const form = root.querySelector<HTMLFormElement>('[data-quiz-form]');
+      const warning = root.querySelector<HTMLElement>('[data-quiz-warning]');
+      const resultBox = root.querySelector<HTMLElement>('[data-quiz-result]');
+      const resetBtn = root.querySelector<HTMLButtonElement>('[data-quiz-reset]');
+
+      if (!form || !warning || !resultBox || !resetBtn) return;
+
+      const questionsMeta: QuizQuestionMeta[] = JSON.parse(root.dataset.questions || '[]');
+      const interpretations: QuizInterpretation[] = JSON.parse(root.dataset.interpretation || '[]');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const selectedMap = new Map<string, string>();
+        for (const q of questionsMeta) {
+          const checked = form.querySelector<HTMLInputElement>(`input[name="${q.id}"]:checked`);
+          if (checked) {
+            selectedMap.set(q.id, checked.value);
+          }
+        }
+
+        if (selectedMap.size < questionsMeta.length) {
+          warning.classList.remove('hidden');
+          warning.classList.add('flex');
+          resultBox.classList.add('hidden');
+          return;
+        }
+
+        warning.classList.add('hidden');
+        warning.classList.remove('flex');
+
+        let score = 0;
+
+        for (const q of questionsMeta) {
+          const chosen = selectedMap.get(q.id);
+          const isCorrect = chosen === q.correctOptionId;
+          if (isCorrect) score += 1;
+
+          const fbBox = root.querySelector<HTMLElement>(`[data-feedback-for="${q.id}"]`);
+          if (fbBox) {
+            fbBox.classList.remove(
+              'hidden',
+              'border-emerald-300',
+              'bg-emerald-50',
+              'text-emerald-950',
+              'dark:border-emerald-800',
+              'dark:bg-emerald-950/50',
+              'dark:text-emerald-100',
+              'border-rose-300',
+              'bg-rose-50',
+              'text-rose-950',
+              'dark:border-rose-800',
+              'dark:bg-rose-950/50',
+              'dark:text-rose-100'
+            );
+
+            if (isCorrect) {
+              fbBox.classList.add(
+                'border-emerald-300',
+                'bg-emerald-50',
+                'text-emerald-950',
+                'dark:border-emerald-800',
+                'dark:bg-emerald-950/50',
+                'dark:text-emerald-100'
+              );
+              fbBox.textContent = `✓ Respuesta correcta. ${q.feedback}`;
+            } else {
+              fbBox.classList.add(
+                'border-rose-300',
+                'bg-rose-50',
+                'text-rose-950',
+                'dark:border-rose-800',
+                'dark:bg-rose-950/50',
+                'dark:text-rose-100'
+              );
+              fbBox.textContent = `✕ Respuesta por reforzar. ${q.feedback}`;
+            }
+          }
+        }
+
+        const total = questionsMeta.length;
+        const pct = Math.round((score / total) * 100);
+        const level =
+          interpretations.find((item) => score >= item.min && score <= item.max)?.label ?? '';
+
+        resultBox.classList.remove('hidden');
+        resultBox.innerHTML = `
+          <p class="text-base font-bold text-[var(--ce-text)]">Resultado: ${score} de ${total} (${pct}%)</p>
+          <p class="mt-1 text-sm text-[var(--ce-text-muted)]">${level}. Este resultado es orientativo y no se almacena ni se envía a ningún servidor.</p>
+        `;
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        warning.classList.add('hidden');
+        warning.classList.remove('flex');
+        resultBox.classList.add('hidden');
+        resultBox.innerHTML = '';
+
+        root.querySelectorAll<HTMLElement>('[data-feedback-for]').forEach((fb) => {
+          fb.classList.add('hidden');
+          fb.textContent = '';
+        });
+
+        root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach((cb) => {
+          cb.checked = false;
+        });
+      });
+    });
+  }
+
+  initQuizzes();
+  document.addEventListener('astro:after-swap', initQuizzes);
+</script>

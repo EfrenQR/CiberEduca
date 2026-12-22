@@ -1,0 +1,36 @@
+{
+  "title": "Fundamentos de ciberseguridad",
+  "moduleNumber": 1,
+  "slug": "fundamentos-ciberseguridad",
+  "filename": "infografia-01.png",
+  "width": 2400,
+  "height": 3200,
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.4",
+  "infographicAlt": "Infografía de fundamentos de ciberseguridad: principios de confidencialidad, integridad y disponibilidad; relación entre amenazas, vulnerabilidades y riesgos; cuatro hábitos de protección.",
+  "infographicDescription": "La infografía explica que proteger los datos ayuda a cuidar el aprendizaje.\n\nLos tres principios de seguridad son:\n- Confidencialidad: solo las personas autorizadas acceden a la información.\n- Integridad: los datos se mantienen correctos y libres de cambios no autorizados.\n- Disponibilidad: la información está accesible cuando se necesita.\n\nUna amenaza es algo que puede provocar un daño. Una vulnerabilidad es una debilidad que lo facilita. La combinación de amenaza y vulnerabilidad puede generar un riesgo, que considera la posibilidad del daño y sus consecuencias.\n\nEjemplo ficticio: una carpeta de tareas permite editar a cualquiera con el enlace (vulnerabilidad). Una eliminación accidental (amenaza) crea el riesgo de perder trabajos.\n\nCuatro hábitos de protección:\n1. Actualiza tus dispositivos.\n2. Activa la autenticación multifactor.\n3. Haz copias de respaldo.\n4. Limita permisos de acceso.\n\nAntes de compartir, revisa quién puede ver, editar o eliminar tus archivos.",
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "aiAssisted": true,
+  "authorReview": false,
+  "status": "pendiente",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "references": [
+    "Cybersecurity and Infrastructure Security Agency. (2024). Guía del kit de herramientas del Mes de Concientización sobre la Ciberseguridad 2024. https://www.cisa.gov/sites/default/files/2024-10/Cybersecurity-Awareness-Month-2024-Toolkit-Guide_ES.pdf",
+    "Instituto Nacional de Ciberseguridad. (s. f.). Glosario de términos de ciberseguridad. https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_glosario_ciberseguridad_2021.pdf"
+  ],
+  "origin": "Síntesis original del artículo modulo-01.md, diseño asistido por IA, con logotipo del paquete de identidad visual CiberEduca. No se reproducen imágenes ni textos extensos de las fuentes enlazadas.",
+  "publicationUrl": null,
+  "designTemplateApproved": true,
+  "license": "CC BY-SA 4.0",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; no se extiende a referencias, materiales de terceros ni signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "creationYear": 2026,
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationStatus": "pendiente"
+}

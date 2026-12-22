@@ -71,14 +71,29 @@ import { withBase } from '../../utils/paths';
             ))
           }
         </ul>
-        <div class="pt-2">
+        <div class="pt-2 flex flex-wrap items-center gap-3">
           <a
             href={SITE_INFO.license.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:border-[#22D3EE] hover:text-white"
+            class="inline-flex items-center gap-1.5 rounded-md focus-visible:outline-white"
+            aria-label="Licencia Creative Commons Atribución-CompartirIgual 4.0 Internacional (abre en nueva pestaña)"
           >
-            <span>Licencia {SITE_INFO.license.name}</span>
+            <img
+              src={withBase('/licencias/cc-by-sa.svg')}
+              alt="Distintivo oficial Creative Commons Atribución-CompartirIgual 4.0 Internacional"
+              width="88"
+              height="31"
+              class="h-8 w-auto"
+            />
+          </a>
+          <a
+            href={SITE_INFO.license.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-white hover:underline"
+          >
+            <span>{SITE_INFO.license.name}</span>
             <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -87,10 +102,10 @@ import { withBase } from '../../utils/paths';
 
     <div class="mt-10 flex flex-col gap-2 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
       <p>
-        {SITE_INFO.name} · Versión {SITE_INFO.version} · Prototipo visual Fase 2 (sin recopilación de datos personales ni rastreadores).
+        © {SITE_INFO.creationYear} {SITE_INFO.authors.join(' y ')} · {SITE_INFO.name} v{SITE_INFO.version} · Sin recopilación de datos personales ni rastreadores propios.
       </p>
       <p>
-        Materiales originales bajo licencia{' '}
+        Aportaciones originales licenciables bajo{' '}
         <a
           href={SITE_INFO.license.url}
           target="_blank"

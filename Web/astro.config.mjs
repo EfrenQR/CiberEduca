@@ -4,8 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  // Base configurable para despliegue en GitHub Pages (ej. '/CiberEduca' o '/')
-  base: (/** @type {any} */ (globalThis)).process?.env?.ASTRO_BASE ?? '/',
+  site: 'https://efrenqr.github.io',
+  base: (/** @type {any} */ (globalThis)).process?.env?.ASTRO_BASE ?? '/CiberEduca',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

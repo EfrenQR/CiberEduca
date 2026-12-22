@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import { Search } from 'lucide-astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ModuleCard from '../../components/edu/ModuleCard.astro';
+import { MODULES_CATALOG } from '../../data/site';
+
+const modulosDocs = await getCollection('modulos');
+const categories = ['Todas', ...new Set(modulosDocs.map((m) => m.data.category))];
+---
+
+<BaseLayout
+  title="Módulos educativos — CiberEduca"
+  description="Explora los seis módulos educativos de ciberseguridad de CiberEduca."
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <header class="mb-8 max-w-3xl space-y-2">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+        Blog educativo · Ruta formativa
+      </span>
+      <h1 class="text-3xl font-bold text-[var(--ce-text)] sm:text-4xl">
+        Módulos educativos
+      </h1>
+      <p class="text-sm text-[var(--ce-text-muted)] sm:text-base">
+        Cada módulo integra un artículo educativo, una infografía con alternativa textual, una guía práctica descargable en PDF, una evaluación formativa y referencias bibliográficas.
+      </p>
+    </header>
+
+    <!-- Buscador local y filtro por categoría -->
+    <div class="mb-8 flex flex-col gap-4 rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="relative flex-1 max-w-md">
+        <label for="module-search" class="sr-only">Buscar módulos por título o tema</label>
+        <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ce-text-muted)]" aria-hidden="true" />
+        <input
+          id="module-search"
+          type="search"
+          placeholder="Buscar por tema o palabra clave..."
+          class="w-full rounded-xl border border-[var(--ce-border)] bg-[var(--ce-bg)] py-2 pl-9 pr-3 text-sm text-[var(--ce-text)] placeholder:text-[var(--ce-text-muted)]"
+        />
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-category-btn={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="rounded-lg border border-[var(--ce-border)] bg-[var(--ce-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ce-text-muted)] transition-colors hover:border-[var(--ce-primary)] aria-pressed:border-[var(--ce-primary)] aria-pressed:bg-[var(--ce-primary)] aria-pressed:text-white cursor-pointer"
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div id="modules-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        MODULES_CATALOG.map((mod) => {
+          const doc = modulosDocs.find((d) => d.data.moduleNumber === mod.number);
+          const cat = doc?.data.category ?? mod.category;
+          const searchText = `${mod.title} ${cat} ${mod.topics.join(' ')} ${doc?.data.summary ?? ''}`.toLowerCase();
+          return (
+            <div data-module-item data-category={cat} data-search={searchText}>
+              <ModuleCard module={{ ...mod, category: cat }} />
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <p
+      id="modules-empty"
+      class="mt-8 hidden rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 text-center text-sm text-[var(--ce-text-muted)]"
+    >
+      No se encontraron módulos que coincidan con tu búsqueda.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  function initModuleFilter() {
+    const searchInput = document.getElementById('module-search') as HTMLInputElement | null;
+    const catButtons = document.querySelectorAll<HTMLButtonElement>('[data-category-btn]');
+    const items = document.querySelectorAll<HTMLElement>('[data-module-item]');
+    const emptyMsg = document.getElementById('modules-empty');
+
+    if (!searchInput || !items.length) return;
+
+    let activeCategory = 'Todas';
+
+    const applyFilter = () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const itemCat = item.dataset.category || '';
+        const itemText = item.dataset.search || '';
+        const matchesCat = activeCategory === 'Todas' || itemCat === activeCategory;
+        const matchesQuery = !query || itemText.includes(query);
+        const visible = matchesCat && matchesQuery;
+        item.classList.toggle('hidden', !visible);
+        if (visible) visibleCount += 1;
+      });
+
+      emptyMsg?.classList.toggle('hidden', visibleCount > 0);
+    };
+
+    searchInput.addEventListener('input', applyFilter);
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.categoryBtn || 'Todas';
+        catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        applyFilter();
+      });
+    });
+  }
+
+  initModuleFilter();
+  document.addEventListener('astro:after-swap', initModuleFilter);
+</script>

@@ -1,0 +1,178 @@
+{
+  "title": "Autoevaluación: Protección de contraseñas y cuentas",
+  "moduleNumber": 2,
+  "slug": "contrasenas-autenticacion",
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.0",
+  "creationYear": 2026,
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationUrl": null,
+  "publicationStatus": "pendiente",
+  "status": "pendiente",
+  "authorReview": false,
+  "aiAssisted": true,
+  "license": "CC BY-SA 4.0",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables. Se excluyen referencias, materiales de terceros y signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "references": [
+    "Cybersecurity and Infrastructure Security Agency. (2024). Guía del kit de herramientas del Mes de Concientización sobre la Ciberseguridad 2024. https://www.cisa.gov/sites/default/files/2024-10/Cybersecurity-Awareness-Month-2024-Toolkit-Guide_ES.pdf",
+    "National Institute of Standards and Technology. (2025). Digital identity guidelines: Authentication and authenticator management (SP 800-63B-4). https://pages.nist.gov/800-63-4/sp800-63b.html"
+  ],
+  "objective": "Configurar hábitos seguros de autenticación sin revelar contraseñas ni códigos reales.",
+  "activityType": "formativa",
+  "estimatedMinutes": 10,
+  "questions": [
+    {
+      "id": "m02-q01",
+      "type": "singleChoice",
+      "prompt": "¿Qué hábito limita el impacto si se filtra una contraseña de un servicio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Utilizar una contraseña diferente en cada cuenta."
+        },
+        {
+          "id": "b",
+          "text": "Cambiar solo el último carácter de la misma contraseña."
+        },
+        {
+          "id": "c",
+          "text": "Guardar la misma contraseña en varios navegadores."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "La unicidad disminuye el riesgo de que una credencial comprometida permita acceder a otras cuentas."
+    },
+    {
+      "id": "m02-q02",
+      "type": "singleChoice",
+      "prompt": "¿Qué aporta un gestor de contraseñas confiable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hace innecesaria la protección de la cuenta principal."
+        },
+        {
+          "id": "b",
+          "text": "Permite compartir claves en mensajes sin riesgo."
+        },
+        {
+          "id": "c",
+          "text": "Ayuda a generar y almacenar claves únicas; debe protegerse su acceso."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "El gestor facilita la administración de credenciales, pero su propia seguridad sigue siendo importante."
+    },
+    {
+      "id": "m02-q03",
+      "type": "singleChoice",
+      "prompt": "Llega una solicitud de aprobación de inicio de sesión que no reconoces. ¿Qué haces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enviar el código de acceso a quien lo solicita."
+        },
+        {
+          "id": "b",
+          "text": "Rechazarla y verificar la cuenta por el canal oficial."
+        },
+        {
+          "id": "c",
+          "text": "Aprobarla para que desaparezca la notificación."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "Una solicitud inesperada puede indicar un intento ajeno; no se debe aprobar ni revelar códigos."
+    },
+    {
+      "id": "m02-q04",
+      "type": "singleChoice",
+      "prompt": "Si la plataforma ofrece autenticación multifactor, ¿qué decisión es preferible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Activarla y preferir métodos resistentes al phishing cuando estén disponibles."
+        },
+        {
+          "id": "b",
+          "text": "Desactivarla y depender de una sola contraseña."
+        },
+        {
+          "id": "c",
+          "text": "Compartir un segundo factor con todo el grupo."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "Una capa adicional ayuda a proteger el acceso; algunos métodos ofrecen mayor resistencia frente al engaño."
+    },
+    {
+      "id": "m02-q05",
+      "type": "singleChoice",
+      "prompt": "¿Cómo conviene guardar los códigos de recuperación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En un documento público del grupo."
+        },
+        {
+          "id": "b",
+          "text": "En la firma del correo institucional."
+        },
+        {
+          "id": "c",
+          "text": "En un lugar protegido, accesible al titular cuando los necesite."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "El respaldo debe permitir recuperar una cuenta sin dar acceso a terceros."
+    }
+  ],
+  "caseStudy": {
+    "scenario": "Una cuenta ficticia recibe varias alertas de inicio de sesión durante la noche.",
+    "task": "Explica qué harías de inmediato y cómo fortalecerías el acceso después.",
+    "criteria": [
+      "Rechazo las solicitudes desconocidas y accedo por la ruta oficial.",
+      "Incluyo cambio de clave si existe sospecha de compromiso y revisión de sesiones.",
+      "Propongo MFA y recuperación segura sin compartir secretos."
+    ],
+    "responseOptions": [
+      "Texto breve",
+      "Explicación oral",
+      "Esquema en papel"
+    ],
+    "scoring": "Autoevaluación cualitativa independiente; no incluida en el puntaje automático."
+  },
+  "origin": "Preguntas y casos ficticios originales elaborados con asistencia de IA a partir de los materiales del módulo.",
+  "accessibility": "Sin tiempo obligatorio; navegación por teclado, opciones textuales y retroalimentación no dependiente del color. Alternativa Markdown para trabajo sin conexión.",
+  "privacy": "No solicita información personal; no requiere cuenta ni transmite resultados.",
+  "scoring": {
+    "pointsPerQuestion": 1,
+    "maximum": 5,
+    "interpretation": [
+      {
+        "min": 0,
+        "max": 2,
+        "label": "Conviene repasar el módulo"
+      },
+      {
+        "min": 3,
+        "max": 4,
+        "label": "Vas por buen camino"
+      },
+      {
+        "min": 5,
+        "max": 5,
+        "label": "Lograste el objetivo del cuestionario"
+      }
+    ]
+  }
+}

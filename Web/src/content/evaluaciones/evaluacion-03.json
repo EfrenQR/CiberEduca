@@ -1,0 +1,178 @@
+{
+  "title": "Autoevaluación: Identificación de phishing e ingeniería social",
+  "moduleNumber": 3,
+  "slug": "phishing-ingenieria-social",
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.0",
+  "creationYear": 2026,
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationUrl": null,
+  "publicationStatus": "pendiente",
+  "status": "pendiente",
+  "authorReview": false,
+  "aiAssisted": true,
+  "license": "CC BY-SA 4.0",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables. Se excluyen referencias, materiales de terceros y signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "references": [
+    "Cybersecurity and Infrastructure Security Agency. (2024). Guía del kit de herramientas del Mes de Concientización sobre la Ciberseguridad 2024. https://www.cisa.gov/sites/default/files/2024-10/Cybersecurity-Awareness-Month-2024-Toolkit-Guide_ES.pdf",
+    "Instituto Nacional de Ciberseguridad. (s. f.). Phishing. https://www.incibe.es/aprendeciberseguridad/phishing"
+  ],
+  "objective": "Reconocer señales de engaño y responder sin interactuar con mensajes sospechosos.",
+  "activityType": "formativa",
+  "estimatedMinutes": 10,
+  "questions": [
+    {
+      "id": "m03-q01",
+      "type": "singleChoice",
+      "prompt": "Un mensaje dice que perderás tu cuenta hoy si no confirmas tu contraseña. ¿Qué alerta destaca?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tiene un asunto corto."
+        },
+        {
+          "id": "b",
+          "text": "Menciona el nombre de la institución."
+        },
+        {
+          "id": "c",
+          "text": "Combina presión de tiempo con una solicitud de credenciales."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "La urgencia y la petición de secretos son señales para detenerse y verificar."
+    },
+    {
+      "id": "m03-q02",
+      "type": "singleChoice",
+      "prompt": "Un correo parece enviado por soporte técnico. ¿Qué verificación conviene?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Confiar en el logotipo del mensaje."
+        },
+        {
+          "id": "b",
+          "text": "Consultar al soporte por un canal institucional conocido e independiente."
+        },
+        {
+          "id": "c",
+          "text": "Responder al mismo correo preguntando si es auténtico."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "Un canal independiente evita depender de la identidad que el propio mensaje afirma tener."
+    },
+    {
+      "id": "m03-q03",
+      "type": "singleChoice",
+      "prompt": "Recibes un adjunto inesperado que exige habilitar contenido activo. ¿Qué haces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No abrirlo ni habilitar contenido; verificar y reportar según el protocolo."
+        },
+        {
+          "id": "b",
+          "text": "Habilitar el contenido para leer el aviso."
+        },
+        {
+          "id": "c",
+          "text": "Reenviarlo a todo el grupo para preguntar."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "Los archivos no solicitados requieren comprobación; no conviene propagar el posible riesgo."
+    },
+    {
+      "id": "m03-q04",
+      "type": "singleChoice",
+      "prompt": "Un sitio de acceso se anuncia mediante un enlace inesperado. ¿Cómo accedes al servicio?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hacer clic porque el mensaje parece profesional."
+        },
+        {
+          "id": "b",
+          "text": "Copiar el enlace a un chat público."
+        },
+        {
+          "id": "c",
+          "text": "Introducir la dirección conocida o abrir un marcador confiable."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "Entrar por una ruta conocida evita depender de enlaces no verificados."
+    },
+    {
+      "id": "m03-q05",
+      "type": "singleChoice",
+      "prompt": "Ya introdujiste una clave en una página sospechosa. ¿Cuál es una respuesta apropiada?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Borrar el correo y continuar sin revisar la cuenta."
+        },
+        {
+          "id": "b",
+          "text": "Cambiarla desde un dispositivo confiable, revisar sesiones y avisar a soporte."
+        },
+        {
+          "id": "c",
+          "text": "Esperar a que llegue otro mensaje."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "Es importante limitar posibles accesos y activar el procedimiento institucional de respuesta."
+    }
+  ],
+  "caseStudy": {
+    "scenario": "Llega un aviso ficticio de suspensión de matrícula que pide confirmar datos en un enlace desconocido.",
+    "task": "Identifica tres indicios de engaño y redacta un plan de verificación y reporte.",
+    "criteria": [
+      "Identifico señales de presión, datos solicitados y enlace no verificado.",
+      "Compruebo por un canal independiente.",
+      "Propongo reportar sin abrir ni reenviar el enlace sospechoso."
+    ],
+    "responseOptions": [
+      "Texto breve",
+      "Explicación oral",
+      "Esquema en papel"
+    ],
+    "scoring": "Autoevaluación cualitativa independiente; no incluida en el puntaje automático."
+  },
+  "origin": "Preguntas y casos ficticios originales elaborados con asistencia de IA a partir de los materiales del módulo.",
+  "accessibility": "Sin tiempo obligatorio; navegación por teclado, opciones textuales y retroalimentación no dependiente del color. Alternativa Markdown para trabajo sin conexión.",
+  "privacy": "No solicita información personal; no requiere cuenta ni transmite resultados.",
+  "scoring": {
+    "pointsPerQuestion": 1,
+    "maximum": 5,
+    "interpretation": [
+      {
+        "min": 0,
+        "max": 2,
+        "label": "Conviene repasar el módulo"
+      },
+      {
+        "min": 3,
+        "max": 4,
+        "label": "Vas por buen camino"
+      },
+      {
+        "min": 5,
+        "max": 5,
+        "label": "Lograste el objetivo del cuestionario"
+      }
+    ]
+  }
+}

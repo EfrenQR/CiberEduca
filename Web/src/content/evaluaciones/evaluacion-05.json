@@ -1,0 +1,177 @@
+{
+  "title": "Autoevaluación: Uso seguro y responsable de la inteligencia artificial",
+  "moduleNumber": 5,
+  "slug": "ia-ciberseguridad",
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.0",
+  "creationYear": 2026,
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationUrl": null,
+  "publicationStatus": "pendiente",
+  "status": "pendiente",
+  "authorReview": false,
+  "aiAssisted": true,
+  "license": "CC BY-SA 4.0",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables. Se excluyen referencias, materiales de terceros y signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "references": [
+    "UNESCO. (2019). Recomendación sobre los Recursos Educativos Abiertos (REA). https://www.unesco.org/es/legal-affairs/recommendation-open-educational-resources-oer"
+  ],
+  "objective": "Aprovechar herramientas de IA sin comprometer privacidad, autoría ni juicio humano.",
+  "activityType": "formativa",
+  "estimatedMinutes": 10,
+  "questions": [
+    {
+      "id": "m05-q01",
+      "type": "singleChoice",
+      "prompt": "Una persona quiere enviar a una IA ejemplos con nombres y calificaciones de estudiantes. ¿Qué alternativa es preferible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elaborar ejemplos ficticios sin identificadores y usar una herramienta autorizada."
+        },
+        {
+          "id": "b",
+          "text": "Subir el archivo completo y pedir que lo mantenga en secreto."
+        },
+        {
+          "id": "c",
+          "text": "Compartirlo desde una cuenta personal para evitar permisos."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "Usar ejemplos ficticios permite explorar el propósito pedagógico sin exponer información real."
+    },
+    {
+      "id": "m05-q02",
+      "type": "singleChoice",
+      "prompt": "Una IA propone una referencia que parece correcta. ¿Qué debe hacerse?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Citarla solo porque incluye un DOI."
+        },
+        {
+          "id": "b",
+          "text": "Cambiar su título para que parezca pertinente."
+        },
+        {
+          "id": "c",
+          "text": "Comprobar que existe y que respalda lo afirmado."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "La apariencia de una cita no garantiza su existencia ni pertinencia."
+    },
+    {
+      "id": "m05-q03",
+      "type": "singleChoice",
+      "prompt": "Un estudiante recibe código funcional generado por IA. ¿Qué demuestra mejor aprendizaje?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar los nombres de las variables sin entenderlos."
+        },
+        {
+          "id": "b",
+          "text": "Explicar su lógica, probarlo y adaptarlo a un caso nuevo."
+        },
+        {
+          "id": "c",
+          "text": "Entregarlo sin leerlo porque se ejecuta."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "La comprensión requiere justificar decisiones y transferir lo aprendido, no solo obtener una salida correcta."
+    },
+    {
+      "id": "m05-q04",
+      "type": "singleChoice",
+      "prompt": "Una IA sugiere una calificación para un ensayo. ¿Qué corresponde al docente?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Revisar la evidencia y la rúbrica, y asumir la decisión final."
+        },
+        {
+          "id": "b",
+          "text": "Aplicar automáticamente la nota sugerida."
+        },
+        {
+          "id": "c",
+          "text": "Solicitar a otro modelo que decida sin revisar el ensayo."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "La responsabilidad pedagógica exige revisión humana y consideración de posibles errores o sesgos."
+    },
+    {
+      "id": "m05-q05",
+      "type": "singleChoice",
+      "prompt": "¿Qué práctica respeta la autoría en una actividad con IA?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Atribuirse cualquier material producido por la herramienta."
+        },
+        {
+          "id": "b",
+          "text": "Eliminar referencias para que el texto parezca original."
+        },
+        {
+          "id": "c",
+          "text": "Verificar fuentes y licencias y declarar la asistencia según las reglas de la actividad."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "La transparencia, la atribución y el respeto a licencias ayudan a mantener la integridad académica."
+    }
+  ],
+  "caseStudy": {
+    "scenario": "Un docente desea usar IA para elaborar retroalimentación sobre un ejercicio de programación.",
+    "task": "Diseña una solicitud con datos ficticios que promueva el razonamiento y explica cómo verificarías la respuesta.",
+    "criteria": [
+      "No incluyo datos reales ni información confidencial.",
+      "Solicito pistas y preguntas, no la solución completa.",
+      "Compruebo la exactitud y el sesgo y mantengo revisión humana."
+    ],
+    "responseOptions": [
+      "Texto breve",
+      "Explicación oral",
+      "Esquema en papel"
+    ],
+    "scoring": "Autoevaluación cualitativa independiente; no incluida en el puntaje automático."
+  },
+  "origin": "Preguntas y casos ficticios originales elaborados con asistencia de IA a partir de los materiales del módulo.",
+  "accessibility": "Sin tiempo obligatorio; navegación por teclado, opciones textuales y retroalimentación no dependiente del color. Alternativa Markdown para trabajo sin conexión.",
+  "privacy": "No solicita información personal; no requiere cuenta ni transmite resultados.",
+  "scoring": {
+    "pointsPerQuestion": 1,
+    "maximum": 5,
+    "interpretation": [
+      {
+        "min": 0,
+        "max": 2,
+        "label": "Conviene repasar el módulo"
+      },
+      {
+        "min": 3,
+        "max": 4,
+        "label": "Vas por buen camino"
+      },
+      {
+        "min": 5,
+        "max": 5,
+        "label": "Lograste el objetivo del cuestionario"
+      }
+    ]
+  }
+}

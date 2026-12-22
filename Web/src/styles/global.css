@@ -4,6 +4,7 @@
 @import "@fontsource/inter/600.css";
 @import "@fontsource/plus-jakarta-sans/600.css";
 @import "@fontsource/plus-jakarta-sans/700.css";
+@import "./prose.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -27,6 +28,7 @@
   --ce-border: #E2E8F0;
   --ce-primary: #2563EB;
   --ce-primary-hover: #1D4ED8;
+  --ce-primary-text: #1D4ED8;
   --ce-cyan: #06B6D4;
   --ce-success: #10B981;
   --ce-success-text: #047857;
@@ -40,8 +42,9 @@
   --ce-text: #F8FAFC;
   --ce-text-muted: #CBD5E1;
   --ce-border: #334155;
-  --ce-primary: #3B82F6;
-  --ce-primary-hover: #60A5FA;
+  --ce-primary: #2563EB;
+  --ce-primary-hover: #1D4ED8;
+  --ce-primary-text: #60A5FA;
   --ce-cyan: #22D3EE;
   --ce-success: #10B981;
   --ce-success-text: #34D399;

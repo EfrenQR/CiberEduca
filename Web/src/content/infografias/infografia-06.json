@@ -1,0 +1,36 @@
+{
+  "title": "Seguridad en el aula virtual",
+  "moduleNumber": 6,
+  "slug": "seguridad-aula-virtual",
+  "filename": "infografia-06.png",
+  "width": 2400,
+  "height": 3200,
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.4",
+  "infographicAlt": "Seguridad en el aula virtual: medidas antes, durante y después de la clase, respuesta a intrusiones y opciones de participación accesibles.",
+  "infographicDescription": "Un aula segura protege a las personas sin excluirlas.\n\nTres momentos para proteger tu clase:\n- Antes: Usa la cuenta institucional y restringe el acceso a participantes.\n- Durante: Controla permisos de presentación y protege los datos al compartir pantalla.\n- Después: Revisa quién accede a archivos y grabaciones y por cuánto tiempo.\n\nSi alguien interrumpe la sesión:\n- Detén: Suspende la presentación si es necesario.\n- Restringe: Retira a intrusos y ajusta los permisos.\n- Informa: Reporta a soporte y comunica cómo se reanudará.\n\nEjemplo ficticio en el aula: Dos personas ajenas interrumpen una videollamada. Controla el acceso, conserva solo la evidencia necesaria y no difundas capturas del alumnado.\n\nCuatro medidas de seguridad e inclusión:\n1. Comparte enlaces por canales del grupo.\n2. Graba solo con finalidad justificada.\n3. Ofrece materiales descargables.\n4. Permite alternativas asincrónicas.\n\nLa seguridad no debe convertirse en una barrera para aprender.",
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "aiAssisted": true,
+  "authorReview": false,
+  "status": "pendiente",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "references": [
+    "Instituto Nacional de Ciberseguridad. (2020). Recomendaciones de seguridad en el uso de aplicaciones de videollamada. https://www.incibe.es/sites/default/files/contenidos/blog/20200625_vieollamada/recomendaciones_seguridad_aplicaciones_videollamada.pdf",
+    "Universidad de las Américas Puebla. (s. f.). Realiza videoconferencias de manera segura. https://www.udlap.mx/habilidadesdigitales/consejosdeseguridad.aspx?id=videoconferenciasSeguras"
+  ],
+  "origin": "Síntesis original del artículo modulo-06.md, diseño asistido por IA, con logotipo del paquete de identidad visual CiberEduca. No se reproducen imágenes ni textos extensos de las fuentes enlazadas.",
+  "publicationUrl": null,
+  "designTemplateApproved": true,
+  "license": "CC BY-SA 4.0",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; no se extiende a referencias, materiales de terceros ni signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "creationYear": 2026,
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationStatus": "pendiente"
+}

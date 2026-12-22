@@ -21,22 +21,22 @@ const formats = [
   {
     icon: BookOpen,
     title: 'Artículos educativos',
-    detail: 'Seis lecturas estructuradas en Markdown con ejemplos contextualizados y recomendaciones prácticas.',
+    detail: 'Seis artículos con ejemplos contextualizados y recomendaciones prácticas para fortalecer tus conocimientos en ciberseguridad.',
   },
   {
     icon: Image,
     title: 'Infografías accesibles',
-    detail: 'Seis infografías visuales acompañadas de texto alternativo y descripción textual completa.',
+    detail: 'Seis recursos visuales acompañados de texto alternativo y descripciones textuales completas.',
   },
   {
     icon: FileDown,
-    title: 'Guía práctica descargable',
-    detail: 'Material integral para docentes y estudiantes en PDF y formato editable.',
+    title: 'Guías prácticas descargables',
+    detail: 'Seis guías en formato PDF y editable, con actividades para docentes y estudiantes.',
   },
   {
     icon: CheckSquare,
     title: 'Evaluaciones interactivas',
-    detail: 'Seis cuestionarios locales con retroalimentación formativa y temas de reforzamiento.',
+    detail: 'Seis cuestionarios con retroalimentación inmediata para reforzar tu aprendizaje.',
   },
 ];
 
@@ -74,9 +74,9 @@ const duaPrinciples = [
 
         <div class="space-y-3">
           <h1 class="text-4xl font-bold tracking-tight text-[var(--ce-text)] sm:text-5xl">
-            Ciber<span class="text-[var(--ce-primary)]">Educa</span>
+            Ciber<span class="text-[var(--ce-primary-text)]">Educa</span>
           </h1>
-          <p class="font-[family-name:var(--font-heading)] text-xl font-semibold text-[var(--ce-primary)] sm:text-2xl">
+          <p class="font-[family-name:var(--font-heading)] text-xl font-semibold text-[var(--ce-primary-text)] sm:text-2xl">
             {SITE_INFO.slogan}
           </p>
         </div>
@@ -87,17 +87,17 @@ const duaPrinciples = [
 
         <div class="flex flex-wrap gap-3 pt-1">
           <a
-            href={withBase('/#modulos')}
+            href={withBase('/modulos')}
             class="inline-flex items-center gap-2 rounded-xl bg-[var(--ce-primary)] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--ce-primary-hover)]"
           >
             <span>Explorar los 6 módulos</span>
             <ArrowRight class="h-4 w-4" aria-hidden="true" />
           </a>
           <a
-            href={withBase('/#recursos')}
-            class="inline-flex items-center gap-2 rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface)] px-5 py-3 text-sm font-semibold text-[var(--ce-text)] transition-colors hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary)]"
+            href={withBase('/recursos')}
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface)] px-5 py-3 text-sm font-semibold text-[var(--ce-text)] transition-colors hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]"
           >
-            <span>Formatos educativos</span>
+            <span>Recursos y descargas</span>
           </a>
         </div>
       </div>
@@ -105,8 +105,8 @@ const duaPrinciples = [
       <!-- Tarjeta resumen de los 4 formatos -->
       <div class="lg:col-span-5">
         <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm">
-          <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
-            Propuesta multiformato (4 formatos)
+          <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+            Recursos para tu aprendizaje
           </h2>
           <div class="space-y-4">
             {
@@ -114,7 +114,7 @@ const duaPrinciples = [
                 const Icon = item.icon;
                 return (
                   <div class="flex items-start gap-3.5">
-                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ce-surface-muted)] text-[var(--ce-primary)]">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--ce-surface-muted)] text-[var(--ce-primary-text)]">
                       <Icon class="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div>
@@ -134,7 +134,7 @@ const duaPrinciples = [
   <!-- Principios DUA y propósito -->
   <section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
     <div class="mb-8 max-w-2xl space-y-2">
-      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
         Diseño Universal para el Aprendizaje (DUA)
       </span>
       <h2 class="text-2xl font-bold text-[var(--ce-text)] sm:text-3xl">
@@ -151,7 +151,7 @@ const duaPrinciples = [
           const Icon = p.icon;
           return (
             <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6">
-              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[var(--ce-primary)] dark:bg-blue-950/60">
+              <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[var(--ce-primary-text)] dark:bg-blue-950/60">
                 <Icon class="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 class="mb-2 text-base font-bold text-[var(--ce-text)]">{p.title}</h3>
@@ -168,14 +168,14 @@ const duaPrinciples = [
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl space-y-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
             Ruta formativa
           </span>
           <h2 class="text-2xl font-bold text-[var(--ce-text)] sm:text-3xl">
             Módulos educativos
           </h2>
           <p class="text-sm text-[var(--ce-text-muted)] sm:text-base">
-            Seis módulos progresivos de nivel introductorio e intermedio. Los contenidos definitivos serán integrados en las Fases 3 y 4 conforme sean entregados por los autores.
+            Seis módulos progresivos de nivel introductorio e intermedio, cada uno con artículo, infografía accesible, guía práctica en PDF y evaluación formativa.
           </p>
         </div>
       </div>
@@ -186,31 +186,53 @@ const duaPrinciples = [
     </div>
   </section>
 
-  <!-- Recursos y Evaluaciones (Vista previa Fase 2) -->
+  <!-- Recursos y Evaluaciones -->
   <section id="recursos" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
     <div class="grid gap-6 lg:grid-cols-2">
-      <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-7">
-        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
-          Centro de recursos
-        </span>
-        <h2 class="mt-2 text-xl font-bold text-[var(--ce-text)]">
-          Infografías accesibles y guía práctica
-        </h2>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--ce-text-muted)]">
-          En las siguientes fases se habilitará la consulta y descarga de las seis infografías con su descripción textual completa y la guía práctica en PDF y formato editable.
-        </p>
+      <div class="flex flex-col justify-between rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-7">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+            Centro de recursos
+          </span>
+          <h2 class="mt-2 text-xl font-bold text-[var(--ce-text)]">
+            Infografías accesibles y guías prácticas
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--ce-text-muted)]">
+            Consulta y descarga las seis infografías educativas en PNG (con alternativa textual equivalente) y las seis guías prácticas en PDF y lectura web.
+          </p>
+        </div>
+        <div class="mt-5">
+          <a
+            href={withBase('/recursos')}
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ce-primary-text)] hover:underline"
+          >
+            <span>Ir a Recursos educativos</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
-      <div id="evaluaciones" class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-7">
-        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
-          Evaluación formativa local
-        </span>
-        <h2 class="mt-2 text-xl font-bold text-[var(--ce-text)]">
-          Actividades y evaluaciones interactivas
-        </h2>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--ce-text-muted)]">
-          Cada módulo contará con una evaluación ejecutada localmente en el navegador, con retroalimentación explicativa y sin recopilar nombres, correos ni resultados identificables.
-        </p>
+      <div id="evaluaciones" class="flex flex-col justify-between rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-7">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+            Evaluación formativa local
+          </span>
+          <h2 class="mt-2 text-xl font-bold text-[var(--ce-text)]">
+            Actividades y evaluaciones interactivas
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--ce-text-muted)]">
+            Cada módulo incluye cinco preguntas con retroalimentación inmediata, un caso abierto y autoevaluación cualitativa, ejecutados localmente sin recopilar datos personales.
+          </p>
+        </div>
+        <div class="mt-5">
+          <a
+            href={withBase('/evaluaciones')}
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ce-primary-text)] hover:underline"
+          >
+            <span>Ir a Evaluaciones</span>
+            <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -220,7 +242,7 @@ const duaPrinciples = [
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="grid gap-8 lg:grid-cols-2">
         <div class="space-y-3">
-          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
             <GraduationCap class="h-4 w-4" aria-hidden="true" />
             <span>Acerca del proyecto</span>
           </div>
@@ -233,12 +255,16 @@ const duaPrinciples = [
         </div>
 
         <div id="licencia" class="space-y-3 rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-bg)] p-6">
-          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary)]">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
             <Scale class="h-4 w-4" aria-hidden="true" />
             <span>Licenciamiento, privacidad y transparencia</span>
           </div>
           <p id="privacidad" class="text-sm leading-relaxed text-[var(--ce-text-muted)]">
-            Los materiales educativos originales autorizados se publicarán bajo licencia <strong class="text-[var(--ce-text)]">{SITE_INFO.license.name}</strong>. El sitio no utiliza bases de datos, cuentas de usuario ni rastreadores propios; en la Fase 3 se habilitarán las páginas completas de licenciamiento, metadatos (<span id="metadatos">HTML y JSON</span>), referencias (<span id="referencias">APA 7.ª ed.</span>) y política de privacidad (distinguiendo el funcionamiento local del sitio respecto al proveedor de alojamiento).
+            Las aportaciones originales licenciables están bajo licencia <strong class="text-[var(--ce-text)]">{SITE_INFO.license.name}</strong>. El sitio no utiliza bases de datos, cuentas de usuario ni rastreadores propios. Consulta la{' '}
+            <a href={withBase('/politica-gobernanza')} class="font-semibold text-[var(--ce-primary-text)] underline">Política de uso, autoría y protección de datos</a>,{' '}
+            <a href={withBase('/licenciamiento')} class="font-semibold text-[var(--ce-primary-text)] underline">Licenciamiento</a>,{' '}
+            <a href={withBase('/metadatos')} class="font-semibold text-[var(--ce-primary-text)] underline">Ficha de metadatos</a> y{' '}
+            <a href={withBase('/referencias')} class="font-semibold text-[var(--ce-primary-text)] underline">Referencias</a>.
           </p>
         </div>
       </div>

@@ -29,26 +29,30 @@ export const SITE_INFO = {
   level: 'Introductorio e intermedio',
   language: 'es',
   version: '1.0',
+  creationYear: 2026,
+  projectUrl: 'https://efrenqr.github.io/CiberEduca/',
   license: {
     name: 'CC BY-SA 4.0',
     fullName: 'Creative Commons Atribución-CompartirIgual 4.0 Internacional',
-    url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
+    url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    scope:
+      'Aportaciones originales licenciables; se excluyen referencias, materiales de terceros, signos distintivos de CiberEduca, software, tipografías y trabajos estudiantiles.',
   },
 } as const;
 
 export const MAIN_NAV: NavItem[] = [
   { label: 'Inicio', href: '/' },
-  { label: 'Módulos', href: '/#modulos' },
-  { label: 'Recursos', href: '/#recursos' },
-  { label: 'Evaluaciones', href: '/#evaluaciones' },
-  { label: 'Acerca de', href: '/#acerca' },
+  { label: 'Módulos', href: '/modulos' },
+  { label: 'Recursos', href: '/recursos' },
+  { label: 'Evaluaciones', href: '/evaluaciones' },
+  { label: 'Acerca de', href: '/acerca' },
 ];
 
 export const FOOTER_NAV: NavItem[] = [
-  { label: 'Licenciamiento y atribuciones', href: '/#licencia' },
-  { label: 'Política de uso y privacidad', href: '/#privacidad' },
-  { label: 'Ficha de metadatos', href: '/#metadatos' },
-  { label: 'Referencias', href: '/#referencias' },
+  { label: 'Política de uso, autoría y protección de datos', href: '/politica-gobernanza' },
+  { label: 'Licenciamiento y atribución', href: '/licenciamiento' },
+  { label: 'Ficha de metadatos', href: '/metadatos' },
+  { label: 'Referencias', href: '/referencias' },
 ];
 
 export const MODULES_CATALOG: ModuleSummary[] = [
@@ -56,7 +60,7 @@ export const MODULES_CATALOG: ModuleSummary[] = [
     number: 1,
     slug: 'fundamentos-ciberseguridad',
     title: 'Fundamentos de ciberseguridad',
-    category: 'Cultura de prevención',
+    category: 'Fundamentos',
     topics: [
       'Conceptos básicos',
       'Confidencialidad, integridad y disponibilidad',
@@ -64,7 +68,7 @@ export const MODULES_CATALOG: ModuleSummary[] = [
       'Ciberseguridad en la educación',
     ],
     icon: 'shield',
-    status: 'pendiente',
+    status: 'disponible',
   },
   {
     number: 2,
@@ -79,7 +83,7 @@ export const MODULES_CATALOG: ModuleSummary[] = [
       'Protección de cuentas educativas',
     ],
     icon: 'key-round',
-    status: 'pendiente',
+    status: 'disponible',
   },
   {
     number: 3,
@@ -94,7 +98,7 @@ export const MODULES_CATALOG: ModuleSummary[] = [
       'Prevención y respuesta ante fraudes',
     ],
     icon: 'fish',
-    status: 'pendiente',
+    status: 'disponible',
   },
   {
     number: 4,
@@ -109,7 +113,7 @@ export const MODULES_CATALOG: ModuleSummary[] = [
       'Tratamiento responsable de información',
     ],
     icon: 'lock',
-    status: 'pendiente',
+    status: 'disponible',
   },
   {
     number: 5,
@@ -124,7 +128,7 @@ export const MODULES_CATALOG: ModuleSummary[] = [
       'Buenas prácticas educativas',
     ],
     icon: 'bot',
-    status: 'pendiente',
+    status: 'disponible',
   },
   {
     number: 6,
@@ -139,6 +143,6 @@ export const MODULES_CATALOG: ModuleSummary[] = [
       'Protección de información docente y estudiantil',
     ],
     icon: 'monitor-check',
-    status: 'pendiente',
+    status: 'disponible',
   },
 ];

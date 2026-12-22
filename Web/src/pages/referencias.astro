@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import { BookMarked } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
+
+const modulos = (await getCollection('modulos')).sort(
+  (a, b) => a.data.moduleNumber - b.data.moduleNumber
+);
+
+const governanceRefs = [
+  'Creative Commons. (s. f.). Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0) — Texto legal. https://creativecommons.org/licenses/by-sa/4.0/legalcode.es',
+  'GitHub. (s. f.). Declaración de privacidad general de GitHub. https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement',
+  'GitHub. (s. f.). Acerca de GitHub Pages. https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages',
+  'Ley Federal del Derecho de Autor [México]. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf',
+  'Ley Federal de Protección de Datos Personales en Posesión de los Particulares [México]. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf',
+  'Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados [México]. https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf',
+];
+---
+
+<BaseLayout
+  title="Referencias bibliográficas — CiberEduca"
+  description="Fuentes bibliográficas y documentales consultadas en los módulos y la política de gobernanza de CiberEduca."
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <header class="space-y-2">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+        <BookMarked class="h-4 w-4" aria-hidden="true" />
+        <span>Trazabilidad documental</span>
+      </div>
+      <h1 class="text-3xl font-bold text-[var(--ce-text)] sm:text-4xl">
+        Referencias bibliográficas
+      </h1>
+      <p class="text-sm text-[var(--ce-text-muted)]">
+        Fuentes consultadas organizadas por módulo educativo y marco de gobernanza. La consulta de una fuente no implica autorización para reproducirla fuera de sus propios términos.
+      </p>
+    </header>
+
+    <div class="space-y-6">
+      {
+        modulos.map((mod) => (
+          <section class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm space-y-3">
+            <h2 class="text-lg font-bold text-[var(--ce-text)]">
+              <a href={withBase(`/modulos/${mod.data.slug}`)} class="hover:text-[var(--ce-primary-text)] hover:underline">
+                Módulo {mod.data.moduleNumber}: {mod.data.title}
+              </a>
+            </h2>
+            <ul class="space-y-2 text-sm text-[var(--ce-text-muted)]">
+              {mod.data.references.map((ref) => <li class="break-words leading-relaxed">{ref}</li>)}
+            </ul>
+          </section>
+        ))
+      }
+
+      <section class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm space-y-3">
+        <h2 class="text-lg font-bold text-[var(--ce-text)]">
+          <a href={withBase('/politica-gobernanza')} class="hover:text-[var(--ce-primary-text)] hover:underline">
+            Gobernanza, derechos de autor y protección de datos
+          </a>
+        </h2>
+        <ul class="space-y-2 text-sm text-[var(--ce-text-muted)]">
+          {governanceRefs.map((ref) => <li class="break-words leading-relaxed">{ref}</li>)}
+        </ul>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

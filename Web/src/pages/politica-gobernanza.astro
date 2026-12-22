@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LicenseNotice from '../components/edu/LicenseNotice.astro';
+
+const entry = await getEntry('paginas', 'politica-gobernanza');
+if (!entry) {
+  throw new Error('No se encontró politica-gobernanza.md en src/content/paginas');
+}
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title="Política de uso, autoría y protección de datos — CiberEduca"
+  description="Lineamientos de uso, protección de autoría estudiantil, consentimiento informado y privacidad de CiberEduca."
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm sm:p-10">
+      <div class="prose-ce">
+        <Content />
+      </div>
+    </div>
+
+    <LicenseNotice resourceTitle="Política de uso, autoría y protección de datos" />
+  </article>
+</BaseLayout>

@@ -1,0 +1,94 @@
+/* Estilos de lectura para artículos, guías y políticas en Markdown */
+.prose-ce {
+  color: var(--ce-text);
+  max-width: 72ch;
+  line-height: 1.72;
+}
+
+.prose-ce > * + * {
+  margin-top: 1.15rem;
+}
+
+.prose-ce h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--ce-text);
+}
+
+.prose-ce h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+  color: var(--ce-text);
+  border-bottom: 1px solid var(--ce-border);
+  padding-bottom: 0.35rem;
+}
+
+.prose-ce h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.45rem;
+  color: var(--ce-text);
+}
+
+.prose-ce p {
+  color: var(--ce-text);
+}
+
+.prose-ce ul,
+.prose-ce ol {
+  padding-left: 1.5rem;
+  space-y: 0.45rem;
+}
+
+.prose-ce ul {
+  list-style-type: disc;
+}
+
+.prose-ce ol {
+  list-style-type: decimal;
+}
+
+.prose-ce li {
+  margin-top: 0.4rem;
+}
+
+.prose-ce li > input[type='checkbox'] {
+  margin-right: 0.5rem;
+  accent-color: var(--ce-primary);
+}
+
+.prose-ce strong {
+  font-weight: 600;
+  color: var(--ce-text);
+}
+
+.prose-ce a {
+  color: var(--ce-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+
+.prose-ce a:hover {
+  color: var(--ce-primary-hover);
+}
+
+.prose-ce blockquote {
+  border-left: 4px solid var(--ce-primary);
+  background-color: var(--ce-surface-muted);
+  padding: 0.85rem 1.1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--ce-text-muted);
+}
+
+.prose-ce code {
+  background-color: var(--ce-surface-muted);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}

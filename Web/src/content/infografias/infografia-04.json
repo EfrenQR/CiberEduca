@@ -1,0 +1,36 @@
+{
+  "title": "Privacidad y protección de datos",
+  "moduleNumber": 4,
+  "slug": "privacidad-proteccion-datos",
+  "filename": "infografia-04.png",
+  "width": 2400,
+  "height": 3200,
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.4",
+  "infographicAlt": "Privacidad y protección de datos: ejemplos de información personal, criterios de finalidad, minimización y resguardo, y precauciones antes de publicar.",
+  "infographicDescription": "Tener acceso a información no autoriza su publicación.\n\n¿Qué información debemos cuidar?:\n- Identificación: Nombres, correos y fotografías pueden identificar a una persona.\n- Datos académicos: Calificaciones, asistencia y trabajos vinculados al alumnado.\n- Datos sensibles: Información de salud, entre otros datos que requieren especial cuidado.\n\nTrata los datos con responsabilidad:\n- Finalidad: Explica para qué necesitas los datos.\n- Minimización: Recopila solo lo indispensable.\n- Resguardo: Limita accesos y el tiempo de conservación.\n\nEjemplo ficticio en el aula: Si deseas publicar un trabajo estudiantil, verifica los permisos de autoría, informa el propósito y solicita la autorización correspondiente.\n\nAntes de compartir información:\n1. Verifica la autorización aplicable.\n2. Revisa nombres, fotos y metadatos.\n3. Evita accesos públicos innecesarios.\n4. Respeta la decisión de no publicar.\n\nQuitar el nombre no garantiza el anonimato.",
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "aiAssisted": true,
+  "authorReview": false,
+  "status": "pendiente",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "references": [
+    "Ley Federal de Protección de Datos Personales en Posesión de los Particulares. (2025, 20 de marzo). Diario Oficial de la Federación. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+    "Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados. (2025, 20 de marzo). Diario Oficial de la Federación. https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf"
+  ],
+  "origin": "Síntesis original del artículo modulo-04.md, diseño asistido por IA, con logotipo del paquete de identidad visual CiberEduca. No se reproducen imágenes ni textos extensos de las fuentes enlazadas.",
+  "publicationUrl": null,
+  "designTemplateApproved": true,
+  "license": "CC BY-SA 4.0",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; no se extiende a referencias, materiales de terceros ni signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "creationYear": 2026,
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationStatus": "pendiente"
+}

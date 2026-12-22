@@ -1,0 +1,178 @@
+{
+  "title": "Autoevaluación: Protocolo de seguridad en el aula virtual",
+  "moduleNumber": 6,
+  "slug": "seguridad-aula-virtual",
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.0",
+  "creationYear": 2026,
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationUrl": null,
+  "publicationStatus": "pendiente",
+  "status": "pendiente",
+  "authorReview": false,
+  "aiAssisted": true,
+  "license": "CC BY-SA 4.0",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables. Se excluyen referencias, materiales de terceros y signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "references": [
+    "Instituto Nacional de Ciberseguridad. (2020). Recomendaciones de seguridad en el uso de aplicaciones de videollamada. https://www.incibe.es/sites/default/files/contenidos/blog/20200625_vieollamada/recomendaciones_seguridad_aplicaciones_videollamada.pdf",
+    "Ley Federal de Protección de Datos Personales en Posesión de los Particulares. (2025, 20 de marzo). Diario Oficial de la Federación. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
+  ],
+  "objective": "Organizar sesiones y actividades virtuales que protejan a las personas sin generar barreras de participación.",
+  "activityType": "formativa",
+  "estimatedMinutes": 10,
+  "questions": [
+    {
+      "id": "m06-q01",
+      "type": "singleChoice",
+      "prompt": "Antes de una videoclase, ¿cómo conviene distribuir el enlace?",
+      "options": [
+        {
+          "id": "a",
+          "text": "En redes públicas sin restricciones."
+        },
+        {
+          "id": "b",
+          "text": "Con una única cuenta compartida entre todos."
+        },
+        {
+          "id": "c",
+          "text": "Por canales institucionales y con controles de acceso apropiados."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "La distribución controlada y la gestión de participantes reducen accesos no autorizados."
+    },
+    {
+      "id": "m06-q02",
+      "type": "singleChoice",
+      "prompt": "Una persona ajena inicia una transmisión inadecuada en la sesión. ¿Qué haces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mantener abierta la sala sin intervenir."
+        },
+        {
+          "id": "b",
+          "text": "Detener la difusión, restringir el acceso y reportar el incidente."
+        },
+        {
+          "id": "c",
+          "text": "Difundir capturas del incidente por redes."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "La prioridad es contener la exposición, proteger al grupo y seguir el protocolo institucional."
+    },
+    {
+      "id": "m06-q03",
+      "type": "singleChoice",
+      "prompt": "Antes de grabar una clase, ¿qué acción corresponde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Informar la finalidad y verificar las condiciones de autorización y acceso."
+        },
+        {
+          "id": "b",
+          "text": "Comenzar a grabar sin avisar."
+        },
+        {
+          "id": "c",
+          "text": "Publicar la grabación automáticamente."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "Grabar y difundir son usos que requieren considerar privacidad, finalidad y las reglas aplicables."
+    },
+    {
+      "id": "m06-q04",
+      "type": "singleChoice",
+      "prompt": "Un estudiante no puede participar de una videollamada por conectividad limitada. ¿Qué alternativa favorece su acceso?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exigir exclusivamente una videollamada de alta calidad."
+        },
+        {
+          "id": "b",
+          "text": "Reducir la calificación por no activar la cámara."
+        },
+        {
+          "id": "c",
+          "text": "Ofrecer una actividad equivalente asincrónica y accesible."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "Ofrecer vías equivalentes de participación reduce barreras sin renunciar al objetivo pedagógico."
+    },
+    {
+      "id": "m06-q05",
+      "type": "singleChoice",
+      "prompt": "Al finalizar una sesión con materiales de estudiantes, ¿qué conviene revisar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cambiar los archivos a acceso público."
+        },
+        {
+          "id": "b",
+          "text": "Cerrar la sala y comprobar los permisos de archivos y grabaciones."
+        },
+        {
+          "id": "c",
+          "text": "Dejar abierta la sala para cualquier visitante."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "Revisar permisos al cerrar ayuda a evitar exposiciones posteriores."
+    }
+  ],
+  "caseStudy": {
+    "scenario": "Durante una clase virtual se comparte accidentalmente una pantalla con datos de estudiantes; además, parte del grupo tiene mala conectividad.",
+    "task": "Plantea acciones inmediatas, medidas preventivas y una alternativa de participación accesible.",
+    "criteria": [
+      "Detengo la exposición y sigo el protocolo de reporte.",
+      "Propongo revisar ventanas, permisos y grabaciones.",
+      "Ofrezco una alternativa asincrónica que alcance el mismo objetivo."
+    ],
+    "responseOptions": [
+      "Texto breve",
+      "Explicación oral",
+      "Esquema en papel"
+    ],
+    "scoring": "Autoevaluación cualitativa independiente; no incluida en el puntaje automático."
+  },
+  "origin": "Preguntas y casos ficticios originales elaborados con asistencia de IA a partir de los materiales del módulo.",
+  "accessibility": "Sin tiempo obligatorio; navegación por teclado, opciones textuales y retroalimentación no dependiente del color. Alternativa Markdown para trabajo sin conexión.",
+  "privacy": "No solicita información personal; no requiere cuenta ni transmite resultados.",
+  "scoring": {
+    "pointsPerQuestion": 1,
+    "maximum": 5,
+    "interpretation": [
+      {
+        "min": 0,
+        "max": 2,
+        "label": "Conviene repasar el módulo"
+      },
+      {
+        "min": 3,
+        "max": 4,
+        "label": "Vas por buen camino"
+      },
+      {
+        "min": 5,
+        "max": 5,
+        "label": "Lograste el objetivo del cuestionario"
+      }
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "title": "Autoevaluación: Checklist básico de ciberseguridad",
+  "moduleNumber": 1,
+  "slug": "fundamentos-ciberseguridad",
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.0",
+  "creationYear": 2026,
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationUrl": null,
+  "publicationStatus": "pendiente",
+  "status": "pendiente",
+  "authorReview": false,
+  "aiAssisted": true,
+  "license": "CC BY-SA 4.0",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables. Se excluyen referencias, materiales de terceros y signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "references": [
+    "Cybersecurity and Infrastructure Security Agency. (2024). Guía del kit de herramientas del Mes de Concientización sobre la Ciberseguridad 2024. https://www.cisa.gov/sites/default/files/2024-10/Cybersecurity-Awareness-Month-2024-Toolkit-Guide_ES.pdf",
+    "Instituto Nacional de Ciberseguridad. (s. f.). Glosario de términos de ciberseguridad. https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_glosario_ciberseguridad_2021.pdf"
+  ],
+  "objective": "Identificar riesgos y aplicar hábitos que protejan los archivos y las cuentas de uso educativo.",
+  "activityType": "formativa",
+  "estimatedMinutes": 10,
+  "questions": [
+    {
+      "id": "m01-q01",
+      "type": "singleChoice",
+      "prompt": "Una carpeta contiene exámenes y cualquiera con el enlace puede editarlos. ¿Cuál es la vulnerabilidad?",
+      "options": [
+        {
+          "id": "a",
+          "text": "El servicio de almacenamiento en sí."
+        },
+        {
+          "id": "b",
+          "text": "Los permisos de edición demasiado amplios."
+        },
+        {
+          "id": "c",
+          "text": "La existencia de exámenes digitales."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "La configuración permite acciones no autorizadas; el riesgo es la posible alteración o pérdida de información."
+    },
+    {
+      "id": "m01-q02",
+      "type": "singleChoice",
+      "prompt": "Se eliminó un archivo de un proyecto colaborativo. ¿Qué medida facilita su recuperación?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Una copia de respaldo cuya restauración se haya probado."
+        },
+        {
+          "id": "b",
+          "text": "Cambiar el nombre del archivo en la computadora."
+        },
+        {
+          "id": "c",
+          "text": "Compartirlo con más personas."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "Un respaldo recuperable permite restaurar contenidos; ampliar el acceso no garantiza una copia utilizable."
+    },
+    {
+      "id": "m01-q03",
+      "type": "singleChoice",
+      "prompt": "¿Qué práctica ayuda a reducir fallas de seguridad conocidas en el dispositivo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Instalar cualquier programa que prometa acelerar el equipo."
+        },
+        {
+          "id": "b",
+          "text": "Desactivar las actualizaciones para evitar interrupciones."
+        },
+        {
+          "id": "c",
+          "text": "Mantener el sistema y las aplicaciones al día desde fuentes oficiales."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "Las actualizaciones oficiales pueden corregir vulnerabilidades; conviene programarlas para reducir interrupciones."
+    },
+    {
+      "id": "m01-q04",
+      "type": "singleChoice",
+      "prompt": "¿Qué acción protege mejor una sesión en un equipo compartido?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dejar la sesión abierta para ahorrar tiempo."
+        },
+        {
+          "id": "b",
+          "text": "Cerrar sesión al terminar y no guardar credenciales."
+        },
+        {
+          "id": "c",
+          "text": "Cerrar únicamente la pestaña del navegador."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "Cerrar la sesión limita el acceso posterior; cerrar la pestaña no necesariamente termina la sesión."
+    },
+    {
+      "id": "m01-q05",
+      "type": "singleChoice",
+      "prompt": "Un compañero necesita revisar un documento, pero no editarlo. ¿Qué permiso conviene asignar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lectura, solo a quien lo necesita."
+        },
+        {
+          "id": "b",
+          "text": "Edición a todos los integrantes de la institución."
+        },
+        {
+          "id": "c",
+          "text": "Acceso público con enlace."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "Otorgar solo los permisos necesarios reduce la exposición y los cambios accidentales."
+    }
+  ],
+  "caseStudy": {
+    "scenario": "Una docente comparte una carpeta de proyectos. Sin querer, una persona externa elimina una entrega.",
+    "task": "Identifica la vulnerabilidad, dos consecuencias posibles y dos acciones preventivas.",
+    "criteria": [
+      "Explico qué permiso permitió la eliminación.",
+      "Distingo consecuencias de medidas preventivas.",
+      "Propongo limitar permisos y mantener respaldos recuperables."
+    ],
+    "responseOptions": [
+      "Texto breve",
+      "Explicación oral",
+      "Esquema en papel"
+    ],
+    "scoring": "Autoevaluación cualitativa independiente; no incluida en el puntaje automático."
+  },
+  "origin": "Preguntas y casos ficticios originales elaborados con asistencia de IA a partir de los materiales del módulo.",
+  "accessibility": "Sin tiempo obligatorio; navegación por teclado, opciones textuales y retroalimentación no dependiente del color. Alternativa Markdown para trabajo sin conexión.",
+  "privacy": "No solicita información personal; no requiere cuenta ni transmite resultados.",
+  "scoring": {
+    "pointsPerQuestion": 1,
+    "maximum": 5,
+    "interpretation": [
+      {
+        "min": 0,
+        "max": 2,
+        "label": "Conviene repasar el módulo"
+      },
+      {
+        "min": 3,
+        "max": 4,
+        "label": "Vas por buen camino"
+      },
+      {
+        "min": 5,
+        "max": 5,
+        "label": "Lograste el objetivo del cuestionario"
+      }
+    ]
+  }
+}

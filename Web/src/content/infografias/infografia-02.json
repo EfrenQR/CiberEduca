@@ -1,0 +1,36 @@
+{
+  "title": "Contraseñas y autenticación",
+  "moduleNumber": 2,
+  "slug": "contrasenas-autenticacion",
+  "filename": "infografia-02.png",
+  "width": 2400,
+  "height": 3200,
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.4",
+  "infographicAlt": "Contraseñas y autenticación: claves largas, únicas y administradas con un gestor; tres tipos de factores y cuatro hábitos de protección.",
+  "infographicDescription": "Una contraseña fuerte es solamente el primer paso.\n\nTres claves para contraseñas seguras:\n- Larga: Usa al menos 16 caracteres como orientación práctica.\n- Única: Crea una contraseña diferente para cada cuenta.\n- Gestor: Genera y guarda claves aleatorias con un gestor confiable.\n\nMFA: combina al menos dos tipos de factores (al menos dos; no es obligatorio usar los tres):\n- Algo que sabes: Una contraseña o un PIN.\n- Algo que tienes: Un dispositivo o una llave de seguridad.\n- Algo que eres: Un rasgo biométrico, como una huella.\n\nEjemplo ficticio en el aula: Recibes una solicitud de inicio de sesión que no reconoces. Recházala, revisa las sesiones desde el portal oficial y avisa a soporte.\n\nCuatro hábitos para proteger tu cuenta:\n1. Activa la autenticación multifactor.\n2. Protege los métodos de recuperación.\n3. No compartas claves ni códigos.\n4. Cambia claves si sospechas una filtración.\n\nNunca autorices un acceso que no hayas iniciado.",
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "aiAssisted": true,
+  "authorReview": false,
+  "status": "pendiente",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "references": [
+    "Cybersecurity and Infrastructure Security Agency. (2024). Guía del kit de herramientas del Mes de Concientización sobre la Ciberseguridad 2024. https://www.cisa.gov/sites/default/files/2024-10/Cybersecurity-Awareness-Month-2024-Toolkit-Guide_ES.pdf",
+    "National Institute of Standards and Technology. (2025). Digital identity guidelines: Authentication and authenticator management (NIST SP 800-63B-4). https://pages.nist.gov/800-63-4/sp800-63b.html"
+  ],
+  "origin": "Síntesis original del artículo modulo-02.md, diseño asistido por IA, con logotipo del paquete de identidad visual CiberEduca. No se reproducen imágenes ni textos extensos de las fuentes enlazadas.",
+  "publicationUrl": null,
+  "designTemplateApproved": true,
+  "license": "CC BY-SA 4.0",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables; no se extiende a referencias, materiales de terceros ni signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "creationYear": 2026,
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationStatus": "pendiente"
+}

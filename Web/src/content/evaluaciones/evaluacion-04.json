@@ -1,0 +1,178 @@
+{
+  "title": "Autoevaluación: Protección de datos personales",
+  "moduleNumber": 4,
+  "slug": "privacidad-proteccion-datos",
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.0",
+  "creationYear": 2026,
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationUrl": null,
+  "publicationStatus": "pendiente",
+  "status": "pendiente",
+  "authorReview": false,
+  "aiAssisted": true,
+  "license": "CC BY-SA 4.0",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables. Se excluyen referencias, materiales de terceros y signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "references": [
+    "Ley Federal de Protección de Datos Personales en Posesión de los Particulares. (2025, 20 de marzo). Diario Oficial de la Federación. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+    "Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados. (2025, 20 de marzo). Diario Oficial de la Federación. https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf"
+  ],
+  "objective": "Aplicar criterios de finalidad, minimización y resguardo a información educativa.",
+  "activityType": "formativa",
+  "estimatedMinutes": 10,
+  "questions": [
+    {
+      "id": "m04-q01",
+      "type": "singleChoice",
+      "prompt": "Para una encuesta sobre conectividad, ¿qué datos conviene solicitar?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fotografías de documentos oficiales sin necesidad."
+        },
+        {
+          "id": "b",
+          "text": "Los estrictamente necesarios para conocer la conectividad."
+        },
+        {
+          "id": "c",
+          "text": "Expedientes completos de todos los participantes."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "La recopilación debe corresponder al propósito informado y evitar información innecesaria."
+    },
+    {
+      "id": "m04-q02",
+      "type": "singleChoice",
+      "prompt": "¿Cómo comunicar calificaciones individuales?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Por un canal con acceso limitado a personas autorizadas."
+        },
+        {
+          "id": "b",
+          "text": "En una publicación abierta con nombres completos."
+        },
+        {
+          "id": "c",
+          "text": "En una carpeta editable por cualquier visitante."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "Las calificaciones son información personal; el acceso debe ajustarse a la finalidad y a las autorizaciones aplicables."
+    },
+    {
+      "id": "m04-q03",
+      "type": "singleChoice",
+      "prompt": "Antes de reutilizar trabajos identificables en una publicación, ¿qué corresponde?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Asumir que entregar la tarea equivale a aceptar su publicación."
+        },
+        {
+          "id": "b",
+          "text": "Publicarlos primero y avisar después."
+        },
+        {
+          "id": "c",
+          "text": "Comprobar la finalidad, la base aplicable y los permisos necesarios."
+        }
+      ],
+      "correctOptionId": "c",
+      "feedback": "La entrega académica no equivale automáticamente a autorización para difundir el trabajo o los datos."
+    },
+    {
+      "id": "m04-q04",
+      "type": "singleChoice",
+      "prompt": "Detectas una carpeta con expedientes expuesta mediante enlace público. ¿Qué acción es prioritaria?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminar todos los expedientes sin consultar el protocolo."
+        },
+        {
+          "id": "b",
+          "text": "Restringir el acceso y avisar al responsable institucional."
+        },
+        {
+          "id": "c",
+          "text": "Compartir el enlace para demostrar el error."
+        }
+      ],
+      "correctOptionId": "b",
+      "feedback": "Primero se limita la exposición y se sigue el procedimiento de respuesta, sin ampliar el incidente."
+    },
+    {
+      "id": "m04-q05",
+      "type": "singleChoice",
+      "prompt": "¿Qué criterio orienta la conservación de datos educativos?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Los plazos y finalidades establecidos por las reglas aplicables."
+        },
+        {
+          "id": "b",
+          "text": "Conservar toda la información indefinidamente por comodidad."
+        },
+        {
+          "id": "c",
+          "text": "Borrar cualquier registro al finalizar cada clase."
+        }
+      ],
+      "correctOptionId": "a",
+      "feedback": "El resguardo y la eliminación deben responder a finalidades, plazos y obligaciones institucionales."
+    }
+  ],
+  "caseStudy": {
+    "scenario": "Un directivo quiere publicar los resultados de una encuesta escolar junto con nombres y teléfonos.",
+    "task": "Propón una alternativa que preserve la utilidad de los resultados sin exponer información personal.",
+    "criteria": [
+      "Delimito la finalidad de la publicación.",
+      "Evito datos identificables innecesarios y propongo acceso protegido cuando aplique.",
+      "Considero reglas institucionales y autorizaciones antes de divulgar."
+    ],
+    "responseOptions": [
+      "Texto breve",
+      "Explicación oral",
+      "Esquema en papel"
+    ],
+    "scoring": "Autoevaluación cualitativa independiente; no incluida en el puntaje automático."
+  },
+  "origin": "Preguntas y casos ficticios originales elaborados con asistencia de IA a partir de los materiales del módulo.",
+  "accessibility": "Sin tiempo obligatorio; navegación por teclado, opciones textuales y retroalimentación no dependiente del color. Alternativa Markdown para trabajo sin conexión.",
+  "privacy": "No solicita información personal; no requiere cuenta ni transmite resultados.",
+  "scoring": {
+    "pointsPerQuestion": 1,
+    "maximum": 5,
+    "interpretation": [
+      {
+        "min": 0,
+        "max": 2,
+        "label": "Conviene repasar el módulo"
+      },
+      {
+        "min": 3,
+        "max": 4,
+        "label": "Vas por buen camino"
+      },
+      {
+        "min": 5,
+        "max": 5,
+        "label": "Lograste el objetivo del cuestionario"
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+---
+import { Maximize2, Download, FileText, X } from 'lucide-astro';
+import { withBase } from '../../utils/paths';
+
+interface Props {
+  moduleNumber: number;
+  title: string;
+  filename: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+const { moduleNumber, title, filename, width, height, alt } = Astro.props;
+const imageUrl = withBase(`/infografias/${filename}`);
+const dialogId = `infografia-modal-${moduleNumber}`;
+---
+
+<div class="space-y-6 rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h3 class="text-lg font-bold text-[var(--ce-text)]">
+        Infografía: {title}
+      </h3>
+      <p class="text-xs text-[var(--ce-text-muted)]">
+        Imagen PNG ({width} × {height} px) · Incluye descripción textual equivalente debajo.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        data-open-dialog={dialogId}
+        class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface-muted)] px-3.5 py-2 text-xs font-semibold text-[var(--ce-text)] transition-colors hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)] cursor-pointer"
+      >
+        <Maximize2 class="h-4 w-4" aria-hidden="true" />
+        <span>Ampliar infografía</span>
+      </button>
+
+      <a
+        href={imageUrl}
+        download={filename}
+        class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ce-primary)] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--ce-primary-hover)]"
+      >
+        <Download class="h-4 w-4" aria-hidden="true" />
+        <span>Descargar PNG ({filename})</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Imagen principal con proporciones intactas -->
+  <div class="overflow-hidden rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface-muted)] p-3">
+    <img
+      src={imageUrl}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      class="mx-auto max-h-[680px] w-auto object-contain"
+    />
+  </div>
+
+  <!-- Descripción textual equivalente (accesibilidad) -->
+  <details class="group rounded-xl border border-[var(--ce-border)] bg-[var(--ce-bg)] p-4">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-[var(--ce-text)]">
+      <span class="inline-flex items-center gap-2">
+        <FileText class="h-4 w-4 text-[var(--ce-primary-text)]" aria-hidden="true" />
+        <span>Descripción textual equivalente de la infografía (accesibilidad)</span>
+      </span>
+      <span class="text-xs font-medium text-[var(--ce-primary-text)] group-open:hidden">Mostrar texto</span>
+      <span class="hidden text-xs font-medium text-[var(--ce-primary-text)] group-open:inline">Ocultar texto</span>
+    </summary>
+    <div class="prose-ce mt-4 border-t border-[var(--ce-border)] pt-4 text-sm">
+      <slot />
+    </div>
+  </details>
+</div>
+
+<!-- Modal accesible para ampliación -->
+<dialog
+  id={dialogId}
+  aria-label={`Vista ampliada de la infografía: ${title}`}
+  class="m-auto max-h-[92vh] w-[94vw] max-w-5xl rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-4 text-[var(--ce-text)] shadow-2xl backdrop:bg-slate-950/80"
+>
+  <div class="mb-3 flex items-center justify-between gap-4 border-b border-[var(--ce-border)] pb-3">
+    <h4 class="text-sm font-bold sm:text-base">
+      Infografía {moduleNumber}: {title}
+    </h4>
+    <button
+      type="button"
+      data-close-dialog={dialogId}
+      aria-label="Cerrar vista ampliada"
+      class="inline-flex items-center gap-1 rounded-lg border border-[var(--ce-border)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)] cursor-pointer"
+    >
+      <X class="h-4 w-4" aria-hidden="true" />
+      <span>Cerrar</span>
+    </button>
+  </div>
+  <div class="overflow-auto max-h-[78vh]">
+    <img
+      src={imageUrl}
+      alt={alt}
+      width={width}
+      height={height}
+      class="mx-auto h-auto max-w-full object-contain"
+    />
+  </div>
+</dialog>
+
+<script>
+  function initInfographicDialogs() {
+    document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.openDialog;
+        const dialog = id ? document.getElementById(id) : null;
+        if (dialog instanceof HTMLDialogElement) {
+          dialog.showModal();
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-close-dialog]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.closeDialog;
+        const dialog = id ? document.getElementById(id) : null;
+        if (dialog instanceof HTMLDialogElement) {
+          dialog.close();
+        }
+      });
+    });
+
+    document.querySelectorAll<HTMLDialogElement>('dialog[id^="infografia-modal-"]').forEach((dialog) => {
+      if (dialog.dataset.bound === 'true') return;
+      dialog.dataset.bound = 'true';
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) {
+          dialog.close();
+        }
+      });
+    });
+  }
+
+  initInfographicDialogs();
+  document.addEventListener('astro:after-swap', initInfographicDialogs);
+</script>

@@ -1,0 +1,120 @@
+---
+import { FileJson, ExternalLink } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROJECT_METADATA } from '../data/metadata';
+import { MODULES_CATALOG } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title="Ficha de metadatos del REA — CiberEduca"
+  description="Metadatos técnicos, académicos y jurídicos del Recurso Educativo Abierto CiberEduca."
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+          Transparencia académica y técnica
+        </span>
+        <h1 class="text-3xl font-bold text-[var(--ce-text)] sm:text-4xl">
+          Ficha de metadatos del REA
+        </h1>
+      </div>
+
+      <a
+        href={withBase('/metadatos.json')}
+        download="metadatos-proyecto.json"
+        class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[var(--ce-primary)] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[var(--ce-primary-hover)]"
+      >
+        <FileJson class="h-4 w-4" aria-hidden="true" />
+        <span>Descargar metadatos.json</span>
+      </a>
+    </header>
+
+    <div class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm sm:p-8">
+      <dl class="divide-y divide-[var(--ce-border)] text-sm">
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Título del REA</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">{PROJECT_METADATA.title}</dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Autoría</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">{PROJECT_METADATA.projectAuthors.join(' y ')}</dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Institución</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">{PROJECT_METADATA.institution}</dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Programa y asignatura</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            {PROJECT_METADATA.program} · {PROJECT_METADATA.subject}
+          </dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Público y nivel</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            {PROJECT_METADATA.targetAudience} · Nivel {PROJECT_METADATA.level} ({PROJECT_METADATA.language})
+          </dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Versión y año</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            {PROJECT_METADATA.version} · {PROJECT_METADATA.creationYear}
+          </dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Estado editorial y publicación</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            Estado de publicación: <strong>{PROJECT_METADATA.publicationStatus}</strong> · Revisión editorial de autores: <strong>{PROJECT_METADATA.authorReview ? 'completada' : 'pendiente'}</strong> · URL prevista: {PROJECT_METADATA.projectUrl}
+          </dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Procedencia y apoyo tecnológico</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            Los materiales base fueron elaborados con asistencia de inteligencia artificial ({PROJECT_METADATA.aiAssisted ? 'sí' : 'no'}) y permanecen sujetos a revisión editorial de ambos autores.
+          </dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Licencia</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            <a
+              href={PROJECT_METADATA.licenseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-semibold text-[var(--ce-primary-text)] underline"
+            >
+              <span>{PROJECT_METADATA.license}</span>
+              <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            {' — '}{PROJECT_METADATA.licenseScope}
+          </dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Formatos disponibles</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            <ul class="list-disc pl-5 space-y-1">
+              {PROJECT_METADATA.formats.map((f) => <li>{f}</li>)}
+            </ul>
+          </dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Características de accesibilidad</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            <ul class="list-disc pl-5 space-y-1">
+              {PROJECT_METADATA.accessibilityFeatures.map((a) => <li>{a}</li>)}
+            </ul>
+          </dd>
+        </div>
+        <div class="grid gap-1 py-3 sm:grid-cols-3">
+          <dt class="font-semibold text-[var(--ce-text)]">Módulos integrados</dt>
+          <dd class="sm:col-span-2 text-[var(--ce-text-muted)]">
+            <ol class="list-decimal pl-5 space-y-1">
+              {MODULES_CATALOG.map((m) => <li>{m.title} ({m.slug})</li>)}
+            </ol>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

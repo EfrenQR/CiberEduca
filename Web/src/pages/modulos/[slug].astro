@@ -1,0 +1,218 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Target, ArrowLeft, ArrowRight, BookMarked } from 'lucide-astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InfographicViewer from '../../components/edu/InfographicViewer.astro';
+import GuideSection from '../../components/edu/GuideSection.astro';
+import QuizEngine from '../../components/edu/QuizEngine.astro';
+import LicenseNotice from '../../components/edu/LicenseNotice.astro';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const modulos = await getCollection('modulos');
+  return modulos.map((modulo) => ({
+    params: { slug: modulo.data.slug },
+    props: { modulo },
+  }));
+}
+
+const { modulo } = Astro.props;
+const num = modulo.data.moduleNumber;
+const paddedNum = String(num).padStart(2, '0');
+
+const allModulos = (await getCollection('modulos')).sort(
+  (a, b) => a.data.moduleNumber - b.data.moduleNumber
+);
+const prevModule = allModulos.find((m) => m.data.moduleNumber === num - 1);
+const nextModule = allModulos.find((m) => m.data.moduleNumber === num + 1);
+
+const [infografia] = (await getCollection('infografias')).filter(
+  (i) => i.data.moduleNumber === num
+);
+const [infografiaAcc] = (await getCollection('infografiasAccesibilidad')).filter(
+  (i) => i.id.includes(`infografia-${paddedNum}-accesibilidad`)
+);
+const [guiaMeta] = (await getCollection('guiasMeta')).filter(
+  (g) => g.data.moduleNumber === num
+);
+const [guiaDoc] = (await getCollection('guias')).filter(
+  (g) => g.id.includes(`guia-${paddedNum}`)
+);
+const [evaluacion] = (await getCollection('evaluaciones')).filter(
+  (e) => e.data.moduleNumber === num
+);
+
+const { Content: ArticleContent } = await render(modulo);
+const InfografiaAccContent = infografiaAcc ? (await render(infografiaAcc)).Content : null;
+const GuiaContent = guiaDoc ? (await render(guiaDoc)).Content : null;
+---
+
+<BaseLayout
+  title={`Módulo ${num}: ${modulo.data.title} — CiberEduca`}
+  description={modulo.data.summary}
+>
+  <article class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <!-- Migas de pan -->
+    <nav aria-label="Ruta de navegación" class="mb-6 text-xs text-[var(--ce-text-muted)]">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href={withBase('/')} class="hover:text-[var(--ce-primary-text)] hover:underline">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={withBase('/modulos')} class="hover:text-[var(--ce-primary-text)] hover:underline">Módulos</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-semibold text-[var(--ce-text)]" aria-current="page">Módulo {num}</li>
+      </ol>
+    </nav>
+
+    <!-- Cabecera del módulo -->
+    <header class="mb-8 space-y-4 border-b border-[var(--ce-border)] pb-8">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-300">
+          Módulo {num} · {modulo.data.category}
+        </span>
+      </div>
+
+      <h1 class="text-3xl font-bold text-[var(--ce-text)] sm:text-4xl">
+        {modulo.data.title}
+      </h1>
+
+      <p class="text-base text-[var(--ce-text-muted)] sm:text-lg">
+        {modulo.data.summary}
+      </p>
+
+      <!-- Objetivo de aprendizaje -->
+      <div class="flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 dark:border-blue-900 dark:bg-blue-950/40">
+        <Target class="mt-0.5 h-5 w-5 shrink-0 text-[var(--ce-primary-text)]" aria-hidden="true" />
+        <div class="text-sm">
+          <strong class="block font-semibold text-[var(--ce-text)]">Objetivo de aprendizaje</strong>
+          <span class="text-[var(--ce-text-muted)]">{modulo.data.objective}</span>
+        </div>
+      </div>
+
+      <!-- Índice interno de secciones del módulo -->
+      <nav aria-label="Secciones del módulo" class="flex flex-wrap gap-2 pt-2">
+        <a href="#articulo" class="rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]">1. Artículo</a>
+        <a href="#infografia" class="rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]">2. Infografía</a>
+        <a href="#guia" class="rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]">3. Guía práctica</a>
+        <a href="#evaluacion" class="rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]">4. Evaluación</a>
+        <a href="#referencias" class="rounded-lg border border-[var(--ce-border)] bg-[var(--ce-surface)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]">5. Referencias</a>
+      </nav>
+    </header>
+
+    <div class="space-y-12">
+      <!-- 1. Artículo educativo -->
+      <section id="articulo" aria-labelledby="heading-articulo" class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6 shadow-sm sm:p-8">
+        <h2 id="heading-articulo" class="mb-6 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+          Formato 1 · Artículo educativo
+        </h2>
+        <div class="prose-ce">
+          <ArticleContent />
+        </div>
+      </section>
+
+      <!-- 2. Infografía accesible -->
+      {
+        infografia && (
+          <section id="infografia" aria-labelledby="heading-infografia" class="space-y-3">
+            <h2 id="heading-infografia" class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+              Formato 2 · Infografía accesible
+            </h2>
+            <InfographicViewer
+              moduleNumber={num}
+              title={infografia.data.title}
+              filename={infografia.data.filename}
+              width={infografia.data.width}
+              height={infografia.data.height}
+              alt={infografia.data.infographicAlt}
+            >
+              {InfografiaAccContent ? <InfografiaAccContent /> : <p>{infografia.data.infographicDescription}</p>}
+            </InfographicViewer>
+          </section>
+        )
+      }
+
+      <!-- 3. Guía práctica -->
+      {
+        guiaMeta && (
+          <section id="guia" aria-labelledby="heading-guia" class="space-y-3">
+            <h2 id="heading-guia" class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+              Formato 3 · Guía práctica descargable
+            </h2>
+            <GuideSection
+              title={guiaMeta.data.title}
+              objective={guiaMeta.data.guideObjective}
+              pdfFilename={guiaMeta.data.guidePdf}
+            >
+              {GuiaContent && <GuiaContent />}
+            </GuideSection>
+          </section>
+        )
+      }
+
+      <!-- 4. Evaluación formativa -->
+      {
+        evaluacion && (
+          <section id="evaluacion" aria-labelledby="heading-evaluacion" class="space-y-3">
+            <h2 id="heading-evaluacion" class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+              Formato 4 · Evaluación formativa
+            </h2>
+            <QuizEngine
+              moduleNumber={num}
+              title={evaluacion.data.title}
+              objective={evaluacion.data.objective}
+              questions={evaluacion.data.questions}
+              caseStudy={evaluacion.data.caseStudy}
+              interpretation={evaluacion.data.scoring.interpretation}
+            />
+          </section>
+        )
+      }
+
+      <!-- 5. Referencias del módulo (renderizadas una sola vez) -->
+      <section id="referencias" aria-labelledby="heading-referencias" class="rounded-2xl border border-[var(--ce-border)] bg-[var(--ce-surface)] p-6">
+        <div class="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+          <BookMarked class="h-4 w-4" aria-hidden="true" />
+          <h2 id="heading-referencias">Referencias bibliográficas (APA 7.ª edición)</h2>
+        </div>
+        <ul class="space-y-2.5 text-sm text-[var(--ce-text-muted)]">
+          {
+            modulo.data.references.map((ref) => (
+              <li class="leading-relaxed break-words">{ref}</li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Aviso de licencia y atribución -->
+      <LicenseNotice resourceTitle={`Módulo ${num}: ${modulo.data.title}`} />
+
+      <!-- Navegación secuencial entre módulos -->
+      <nav aria-label="Navegación entre módulos" class="flex flex-col gap-3 border-t border-[var(--ce-border)] pt-6 sm:flex-row sm:justify-between">
+        {
+          prevModule ? (
+            <a
+              href={withBase(`/modulos/${prevModule.data.slug}`)}
+              class="inline-flex items-center gap-2 rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface)] px-4 py-3 text-sm font-semibold hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]"
+            >
+              <ArrowLeft class="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Módulo {prevModule.data.moduleNumber}: {prevModule.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )
+        }
+
+        {
+          nextModule && (
+            <a
+              href={withBase(`/modulos/${nextModule.data.slug}`)}
+              class="inline-flex items-center justify-end gap-2 rounded-xl border border-[var(--ce-border)] bg-[var(--ce-surface)] px-4 py-3 text-sm font-semibold hover:border-[var(--ce-primary)] hover:text-[var(--ce-primary-text)]"
+            >
+              <span>Módulo {nextModule.data.moduleNumber}: {nextModule.data.title}</span>
+              <ArrowRight class="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+</BaseLayout>

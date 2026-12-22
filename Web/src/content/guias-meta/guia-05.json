@@ -1,0 +1,33 @@
+{
+  "title": "Uso seguro y responsable de la inteligencia artificial",
+  "moduleNumber": 5,
+  "slug": "ia-ciberseguridad",
+  "guidePdf": "guia-05.pdf",
+  "guideText": "guia-05.md",
+  "guideObjective": "Aprovechar herramientas de IA sin comprometer privacidad, autoría ni juicio humano.",
+  "language": "es",
+  "level": "introductorio",
+  "version": "1.0",
+  "creationYear": 2026,
+  "projectAuthors": [
+    "Efrén Antonio Quijano Rodríguez",
+    "Sandy Corely Quijano Rodríguez"
+  ],
+  "projectUrl": "https://efrenqr.github.io/CiberEduca/",
+  "publicationUrl": null,
+  "publicationStatus": "pendiente",
+  "status": "pendiente",
+  "authorReview": false,
+  "aiAssisted": true,
+  "license": "CC BY-SA 4.0",
+  "licenseApproved": true,
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseScope": "Contenido original y aportaciones sobre las que los autores tienen derechos licenciables. Se excluyen referencias, materiales de terceros y signos distintivos de CiberEduca.",
+  "licenseBadge": "cc-by-sa.svg",
+  "licenseBadgeSource": "https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg",
+  "origin": "Guía práctica original de CiberEduca elaborada con asistencia de IA; casos ficticios, síntesis y actividades nuevas. No reproduce imágenes ni pasajes de las fuentes.",
+  "references": [
+    "UNESCO. (2019). Recomendación sobre los Recursos Educativos Abiertos (REA). https://www.unesco.org/es/legal-affairs/recommendation-open-educational-resources-oer"
+  ],
+  "accessibility": "PDF de texto seleccionable y alternativa Markdown con encabezados, listas y enlaces. Actividad en formato escrito, oral o esquema, sin software propietario obligatorio; no se recopilan datos personales."
+}

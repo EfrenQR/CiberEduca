@@ -39,7 +39,7 @@ import TextSizeControl from './TextSizeControl.astro';
         height="36"
       />
       <span class="font-[family-name:var(--font-heading)] text-lg font-bold tracking-tight text-[var(--ce-text)] sm:hidden">
-        Ciber<span class="text-[var(--ce-primary)]">Educa</span>
+        Ciber<span class="text-[var(--ce-primary-text)]">Educa</span>
       </span>
     </a>
 
@@ -49,7 +49,7 @@ import TextSizeControl from './TextSizeControl.astro';
         MAIN_NAV.map((item) => (
           <a
             href={withBase(item.href)}
-            class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--ce-text-muted)] transition-colors hover:bg-[var(--ce-surface-muted)] hover:text-[var(--ce-primary)]"
+            class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--ce-text-muted)] transition-colors hover:bg-[var(--ce-surface-muted)] hover:text-[var(--ce-primary-text)]"
           >
             {item.label}
           </a>
@@ -89,7 +89,7 @@ import TextSizeControl from './TextSizeControl.astro';
           <a
             href={withBase(item.href)}
             data-mobile-link
-            class="rounded-lg px-3 py-2.5 text-base font-medium text-[var(--ce-text)] transition-colors hover:bg-[var(--ce-surface-muted)] hover:text-[var(--ce-primary)]"
+            class="rounded-lg px-3 py-2.5 text-base font-medium text-[var(--ce-text)] transition-colors hover:bg-[var(--ce-surface-muted)] hover:text-[var(--ce-primary-text)]"
           >
             {item.label}
           </a>

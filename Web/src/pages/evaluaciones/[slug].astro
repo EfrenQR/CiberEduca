@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import { ArrowLeft } from 'lucide-astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuizEngine from '../../components/edu/QuizEngine.astro';
+import LicenseNotice from '../../components/edu/LicenseNotice.astro';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  const evaluaciones = await getCollection('evaluaciones');
+  return evaluaciones.map((ev) => ({
+    params: { slug: ev.data.slug },
+    props: { ev },
+  }));
+}
+
+const { ev } = Astro.props;
+---
+
+<BaseLayout
+  title={`${ev.data.title} — CiberEduca`}
+  description={ev.data.objective}
+>
+  <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a
+        href={withBase('/evaluaciones')}
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ce-primary-text)] hover:underline"
+      >
+        <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+        <span>Todas las evaluaciones</span>
+      </a>
+      <a
+        href={withBase(`/modulos/${ev.data.slug}`)}
+        class="text-sm font-medium text-[var(--ce-text-muted)] hover:text-[var(--ce-primary-text)] hover:underline"
+      >
+        Ir al Módulo {ev.data.moduleNumber} →
+      </a>
+    </div>
+
+    <header class="space-y-2 border-b border-[var(--ce-border)] pb-4">
+      <span class="text-xs font-semibold uppercase tracking-wider text-[var(--ce-primary-text)]">
+        Módulo {ev.data.moduleNumber} · Evaluación formativa
+      </span>
+      <h1 class="text-2xl font-bold text-[var(--ce-text)] sm:text-3xl">
+        {ev.data.title}
+      </h1>
+    </header>
+
+    <QuizEngine
+      moduleNumber={ev.data.moduleNumber}
+      title={ev.data.title}
+      objective={ev.data.objective}
+      questions={ev.data.questions}
+      caseStudy={ev.data.caseStudy}
+      interpretation={ev.data.scoring.interpretation}
+      headingLevel="h2"
+    />
+
+    <LicenseNotice resourceTitle={ev.data.title} />
+  </section>
+</BaseLayout>
